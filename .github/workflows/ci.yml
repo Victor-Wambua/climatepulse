@@ -1,4 +1,4 @@
-# Not pushed anywhere; provided for when a remote exists.
+# CI: runs the project checks on GitHub Actions.
 name: ci
 on: [push, pull_request]
 jobs:
