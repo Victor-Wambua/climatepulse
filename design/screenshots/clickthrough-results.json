@@ -1,6 +1,6 @@
 {
- "passed": 394,
- "total": 394,
+ "passed": 526,
+ "total": 526,
  "consoleErrors": [],
  "results": [
   {
@@ -1965,6 +1965,666 @@
   },
   {
    "name": "tablet: mobile: map visible without scrolling past the first screen",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: map renders 20 county markers",
+   "pass": true,
+   "info": "20"
+  },
+  {
+   "name": "narrow: panel heading is Kisumu",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: official warning section lists 1 card for Kisumu",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: official card band says Official warning",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: official card has source/published/valid/coverage/confidence/data class",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: official card shows recommended actions + disclaimer",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: synthetic label on card",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: every guidance card (60) says \"not an official warning\" with hollow glyph",
+   "pass": true,
+   "info": "{\"guide\":60,\"guideOk\":60,\"off\":80,\"offOk\":80,\"offHasModelWords\":0}"
+  },
+  {
+   "name": "narrow: every official card (80) uses official band and filled glyph",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: search suggests Nyando",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: combobox aria-expanded true",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: keyboard pick of subcounty navigates",
+   "pass": true,
+   "info": "#/map/kisumu/Nyando"
+  },
+  {
+   "name": "narrow: panel heading shows subcounty",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: search no-match message",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Escape closes suggestions",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: county select changes panel",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: subcounty select enabled for Garissa",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: data gap disclosed for Fafi",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: flood warning L3 for Garissa",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: subcounty disabled and gap noted for county w/o subcounty data",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Now window: no model guidance for Nairobi yet",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: 24 h window: guidance appears",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: time window button pressed state",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: flood layer: Kisumu marker labelled guidance only (not official)",
+   "pass": true,
+   "info": "Kisumu: forecast guidance only, indicative level 1 Be aware"
+  },
+  {
+   "name": "narrow: marker aria-labels do not rely on colour",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: clicking a marker opens that place",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: CAP dialog opens labelled synthetic",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: CAP xml shows CAP 1.2 namespace and Actual status",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Escape closes dialog",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Lite mode removes map from DOM",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Lite mode lists 20 counties in table",
+   "pass": true,
+   "info": "20"
+  },
+  {
+   "name": "narrow: Lite table sorted: highest first is Garissa/Tana (L3)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Lite list pick opens place",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Lite off restores map",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Hide map works",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: stale scenario: stale bar on cards",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: stale scenario: card labelled last known",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: stale scenario: map marker has stale badge",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: down scenario: error banner role=alert",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: offline scenario banner",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: all-clear scenario: no official warning + does not mean no risk",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: loading scenario shows skeleton",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: loading resolves back to normal",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: farmer: tercile outlook bar",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: farmer: planting guidance labelled synthetic placeholder",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: sector place switch",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: school: outdoor activity risk",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: business: corridors table",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: community sector: contacts + observations",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: farmer sector actions are sector-specific",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: subscriptions list shows 2",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: SMS shown as sandbox",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: missing county error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: no hazard error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: bad email error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: consent error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: error fields flagged aria-invalid",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: focus moves to first invalid",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: bad Kenyan phone error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: form: success toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: subscription added (3 in list)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: test message logged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: all delivery states present",
+   "pass": true,
+   "info": "Alerts sentIDTypeForDeliveryCreatedDetailsA-0413 O"
+  },
+  {
+   "name": "narrow: history: guidance digest labelled",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: delivery dialog shows failure + attempts",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: retry gives simulated toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: remove asks confirmation",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: subscription removed",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: season summary and chart",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: chart has data table alternative",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: reproducible checksum (same params → same result)",
+   "pass": true,
+   "info": "37caaa9d,37caaa9d,37caaa9d"
+  },
+  {
+   "name": "narrow: history: different comparison → different checksum",
+   "pass": true,
+   "info": "37caaa9d,bf0d5c90"
+  },
+  {
+   "name": "narrow: history: place change",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: copy query toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: export simulated",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: history: impacts shown with source",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: prepare: 5 contacts all flagged Unverified",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: prepare: guidance reviewer pending disclosed",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: community: unverified observations labelled",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: obs form: empty required fields flagged",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: obs form: blocks phone numbers",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: obs form: char counter",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: obs submitted: toast says unverified",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: new observation shown first with Unverified chip",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: XSS: submitted markup is escaped, not rendered",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops: unauthenticated shows sign-in",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops login: 3 field errors",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops login: wrong MFA code rejected",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops: console after MFA",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops: stale FEWS source flagged failing",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: ops pipeline: 5 messages, 1 accepted, 4 rejected",
+   "pass": true,
+   "info": "1/4"
+  },
+  {
+   "name": "narrow: ops pipeline: Exercise status rejected",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: moderation: approve removes from queue",
+   "pass": true,
+   "info": "5"
+  },
+  {
+   "name": "narrow: audit: action recorded",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: sign out returns to map",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: after sign out ops requires login again",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: language switch to Kiswahili relabels nav",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: Kiswahili level label (draft) on card",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: dark theme attribute",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: delete data: wrong confirmation rejected",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: delete data: success toast",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: onboarding: invalid email error",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: onboarding completes to chosen place",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: state gallery: loading/empty/error/offline/success/validation/stale present",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: unknown route friendly 404",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: skip link is first focus stop",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: page has lang attribute + single main landmark",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: every route has exactly one h1",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: inputs have accessible labels",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/map/kisumu",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/sector/farmer",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/sector/school",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/sector/business",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/sector/community",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/alerts",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/alerts/new",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/alerts/history",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/history",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/prepare",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/community",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/community/new",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/sources",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/settings",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/start",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/states",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/ops-login",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: no horizontal page overflow on #/nope",
+   "pass": true,
+   "info": "320>320"
+  },
+  {
+   "name": "narrow: all controls meet 24x24 CSS px minimum (WCAG 2.5.8)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: mobile: tab bar visible, rail hidden",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: mobile: More menu lists History, Community, Sources, Settings, Operator",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: mobile: More link navigates and closes dialog",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "narrow: mobile: map visible without scrolling past the first screen",
    "pass": true,
    "info": ""
   },

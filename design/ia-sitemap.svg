@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" role="img" aria-label="ClimatePulse sitemap">
+<style>text{font:13px Helvetica,Arial,sans-serif;fill:#0E2233}.t{font-weight:700}.b{fill:#fff;stroke:#0E2233;stroke-width:1.6}.o{fill:#0E2233;stroke:#0E2233}.ot{fill:#fff;font-weight:700}.d{fill:#E8EBF7;stroke:#3F4C8A;stroke-dasharray:5 3;stroke-width:1.6}.l{stroke:#5F7A8E;stroke-width:1.5;fill:none}</style>
+<rect x="400" y="14" width="180" height="36" rx="6" class="o"/><text x="490" y="37" text-anchor="middle" class="ot">ClimatePulse (public)</text>
+<g class="l"><path d="M490 50V74M60 74H920M60 74V96M200 74V96M340 74V96M470 74V96M610 74V96M750 74V96M890 74V96"/></g>
+<g><rect x="10" y="96" width="100" height="40" rx="6" class="b"/><text x="60" y="121" text-anchor="middle" class="t">Map</text>
+<rect x="150" y="96" width="100" height="40" rx="6" class="b"/><text x="200" y="121" text-anchor="middle" class="t">Sectors</text>
+<rect x="290" y="96" width="100" height="40" rx="6" class="b"/><text x="340" y="121" text-anchor="middle" class="t">Alerts</text>
+<rect x="420" y="96" width="100" height="40" rx="6" class="b"/><text x="470" y="121" text-anchor="middle" class="t">History</text>
+<rect x="560" y="96" width="100" height="40" rx="6" class="b"/><text x="610" y="121" text-anchor="middle" class="t">Prepare</text>
+<rect x="700" y="96" width="100" height="40" rx="6" class="b"/><text x="750" y="121" text-anchor="middle" class="t">Community</text>
+<rect x="840" y="96" width="120" height="40" rx="6" class="b"/><text x="900" y="121" text-anchor="middle" class="t">Sources · Settings</text></g>
+<g><text x="14" y="164">/map/:county/:subcounty</text><text x="14" y="182">layers · time window</text><text x="14" y="200">location panel:</text><text x="14" y="218">official · guidance ·</text><text x="14" y="236">conditions · community</text><text x="14" y="254">· data gaps</text><text x="14" y="272" class="t">Lite list (no map)</text>
+<text x="150" y="164">Farmer</text><text x="150" y="182">School</text><text x="150" y="200">Business</text><text x="150" y="218">Community</text>
+<text x="290" y="164">Subscriptions</text><text x="290" y="182">New subscription</text><text x="290" y="200">History and delivery</text><text x="290" y="218">  → delivery details</text><text x="290" y="236">  → original CAP</text>
+<text x="420" y="164">Season vs average</text><text x="420" y="182">Impacts · reproducibility</text><text x="420" y="200">Export (CSV)</text>
+<text x="560" y="164">Safety guidance</text><text x="560" y="182">Emergency contacts</text>
+<text x="700" y="164">Observations list</text><text x="700" y="182">Report (form)</text>
+<text x="840" y="164">Sources and provenance</text><text x="840" y="182">Privacy · limits</text><text x="840" y="200">Settings (language,</text><text x="840" y="218">theme, lite, quiet hrs,</text><text x="840" y="236">export/delete data)</text></g>
+<rect x="150" y="300" width="200" height="34" rx="6" class="b"/><text x="250" y="322" text-anchor="middle" class="t">Setup guide (3 steps)</text>
+<rect x="370" y="300" width="200" height="34" rx="6" class="b"/><text x="470" y="322" text-anchor="middle" class="t">State gallery (reviewers)</text>
+<rect x="10" y="372" width="960" height="136" rx="8" class="d"/><text x="24" y="394" class="t">Operator area (county / NGO) — sign-in with MFA</text>
+<rect x="30" y="410" width="200" height="36" rx="6" class="b"/><text x="130" y="433" text-anchor="middle" class="t">Source health + ingest log</text>
+<rect x="260" y="410" width="200" height="36" rx="6" class="b"/><text x="360" y="433" text-anchor="middle" class="t">Alert pipeline (6 checks)</text>
+<rect x="490" y="410" width="200" height="36" rx="6" class="b"/><text x="590" y="433" text-anchor="middle" class="t">Moderation queue</text>
+<rect x="720" y="410" width="200" height="36" rx="6" class="b"/><text x="820" y="433" text-anchor="middle" class="t">Audit log · Sign out</text>
+<text x="24" y="476">Phase B adds: user/role admin, source configuration, broadcast templates (official re-send only), exports, API keys.</text>
+</svg>

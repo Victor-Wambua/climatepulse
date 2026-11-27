@@ -211,6 +211,7 @@ async function run(vn,vp,mobile){
 if(!process.env.ONLY||process.env.ONLY==='desktop')await run('desktop',{width:1440,height:900},false);
 if(!process.env.ONLY||process.env.ONLY==='mobile')await run('mobile',{width:390,height:844},true);
 if(!process.env.ONLY||process.env.ONLY==='tablet')await run('tablet',{width:820,height:1180},true);
+if(!process.env.ONLY||process.env.ONLY==='narrow')await run('narrow',{width:320,height:640},true);
 await b.close();
 const pass=results.filter(r=>r.pass).length;
 ok('console/page errors during whole run: '+errs.length,errs.length===0,errs.slice(0,5).join(' | '));
