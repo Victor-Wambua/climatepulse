@@ -101,11 +101,11 @@ const LAB={bungoma:[-16,-8,'end'],kakamega:[-16,6,'end'],'homa-bay':[-16,14,'end
 function mapSVG(){
  const defs=`<defs>${[1,2,3,4].map(n=>`<pattern id="hp${n}" width="${[0,14,9,6,4][n]}" height="${[0,14,9,6,4][n]}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="100%" height="100%" fill="var(--surface)" fill-opacity=".35"/><line x1="0" y1="0" x2="0" y2="${[0,14,9,6,4][n]}" stroke="var(--r${n})" stroke-width="${[0,3,3.5,4,4][n]}"/></pattern>`).join('')}</defs>`;
  const iso=`<g aria-hidden="true"><path class="iso" d="M20 600 C120 560 160 620 260 600 S420 560 600 610"/><path class="iso" d="M20 640 C130 600 190 660 280 640 S430 600 600 650"/><path class="iso" d="M10 120 C110 90 190 140 290 110 S480 80 610 130"/><path class="iso" d="M10 160 C120 130 200 180 300 150 S490 120 610 170"/><path class="iso" d="M40 260 C90 240 120 300 90 340"/></g>`;
- let polys='',ells='',marks='';
+ let polys='',ells='',marks='',tags='';
  if(S.scenario!=='quiet'&&S.scenario!=='loading'){
   D.RISKS.filter(r=>r.cls==='official'&&D.POLY[r.id]&&ms(r.from)<=now()+WIN[S.win]*36e5&&ms(r.to)>=now()&&(S.layer==='all'||r.hazard===S.layer)).forEach(r=>{
    const p=D.POLY[r.id];const ys=p.map(q=>q[1]),xs=p.map(q=>q[0]);const cx=PX(Math.min(...xs))+2,cy=PY(Math.min(...ys))+5;
-   polys+=`<g><polygon class="wpoly" points="${pts(p)}" fill="url(#hp${r.level})"/><rect class="tag" x="${cx}" y="${cy}" width="92" height="18" rx="3"/><text class="wlab" x="${cx+6}" y="${cy+13}">OFFICIAL · L${r.level}</text></g>`});
+   polys+=`<polygon class="wpoly" points="${pts(p)}" fill="url(#hp${r.level})"><title>Official warning area, level ${r.level}: ${esc(r.title)}</title></polygon>`;tags+=`<g><rect class="tag" x="${cx}" y="${cy}" width="92" height="18" rx="3"/><text class="wlab" x="${cx+6}" y="${cy+13}">OFFICIAL · L${r.level}</text></g>`});
   D.RISKS.filter(r=>r.cls==='guidance'&&D.GUIDE[r.id]&&ms(r.from)<=now()+WIN[S.win]*36e5&&ms(r.to)>=now()&&(S.layer==='all'||r.hazard===S.layer)).forEach(r=>{
    const [lo,la,rx,ry]=D.GUIDE[r.id];const cx=PX(lo),cy=PY(la);
    ells+=`<g><title>Forecast guidance zone, indicative level ${r.level} (not an official warning)</title><ellipse class="gell" cx="${cx}" cy="${cy}" rx="${rx*72}" ry="${ry*72}"/>${rx>1?`<rect class="gtag" x="${cx-44}" y="${cy+ry*72-9}" width="88" height="17" rx="3"/><text class="gtxt" x="${cx}" y="${cy+ry*72+3}" text-anchor="middle">GUIDANCE · L${r.level}</text>`:''}</g>`})}
@@ -124,7 +124,7 @@ function mapSVG(){
  return `<svg class="map" viewBox="0 0 620 715" role="group" aria-label="Schematic map of Kenya with county risk markers. Use the list below or the search box as an alternative." preserveAspectRatio="xMidYMid meet">${defs}
   <rect width="620" height="715" fill="var(--sunken)"/>${iso}<polygon class="water" points="${pts(SEA)}"/><text x="545" y="640" class="lbl" text-anchor="middle" style="fill:var(--ink-2)">Indian Ocean</text>
   <polygon class="land" points="${pts(OUT)}"/><polygon class="water" points="${pts(LAKE)}"/><text x="14" y="478" class="lbl" style="fill:var(--ink-2)">Lake Victoria</text>
-  ${polys}${ells}${marks}
+  ${polys}${ells}${tags}${marks}
   <g transform="translate(570,40)" aria-hidden="true"><path d="M0 14V-14M-6-6L0-14L6-6" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="0" y="28" text-anchor="middle" class="mkn">N</text></g></svg>`}
 function countyTable(){
  const rows=D.PLACES.map(p=>{const o=risksFor(p.id,{layer:S.layer,cls:'official'}),g=risksFor(p.id,{layer:S.layer,cls:'guidance'});return{p,o,g,l:maxLvl(o)*10+maxLvl(g)}}).sort((a,b)=>b.l-a.l);
@@ -240,7 +240,7 @@ function vAlertNew(){
   <button class="btn" type="submit">${ico('i-bell')} Subscribe</button> <a class="btn ghost" href="#/alerts">Cancel</a>
  </form></div>`}
 function vHistory(){
- const rows=S.history.map(a=>`<tr><td class="num">${esc(a.id)}</td><td>${a.cls==='official'?'<span class="chip official">'+ico('i-seal')+' Official</span>':'<span class="chip guide">'+ico('i-model')+' Guidance digest</span>'}</td><td>${esc(a.place)}<br><span class="small muted">${esc(a.hazard)} · Level ${a.level}</span></td><td>${a.channels.map(c=>`<div>${c.ch==='sms'?'SMS (sandbox)':'Email'}: ${stChip(c.status)}</div>`).join('')}</td><td>${esc(fmt(ms(a.created)))}</td><td><button class="link" data-act="deliv" data-id="${a.id}">Details</button></td></tr>`).join('');
+ const rows=S.history.map(a=>`<tr><td class="num">${esc(a.id)}</td><td>${a.cls==='official'?'<span class="chip official">'+ico('i-seal')+' Official</span>':'<span class="chip guide">'+ico('i-model')+' Guidance digest</span>'}</td><td><strong>${esc(a.subject)}</strong><br>${esc(a.place)} · <span class="small muted">${esc(a.hazard)} · Level ${a.level}</span></td><td>${a.channels.map(c=>`<div>${c.ch==='sms'?'SMS (sandbox)':'Email'}: ${stChip(c.status)}</div>`).join('')}</td><td>${esc(fmt(ms(a.created)))}</td><td><button class="link" data-act="deliv" data-id="${a.id}">Details</button></td></tr>`).join('');
  return `<div class="page"><h1 tabindex="-1">Alert history and delivery status</h1>${alertTabs('alerts/history')}${scenBanner()}
  <div class="banner info" role="note">${ico('i-info')}<div>Every alert is logged with its delivery status per channel. <strong>Sent</strong> means handed to the provider; only <strong>Delivered</strong> is confirmed. ${synChip}</div></div>
  ${S.scenario==='loading'?skel(5):`<div class="tablewrap"><table><caption class="sr">Alerts sent</caption><thead><tr><th>ID</th><th>Type</th><th>For</th><th>Delivery</th><th>Created</th><th><span class="sr">Details</span></th></tr></thead><tbody>${rows}</tbody></table></div>`}</div>`}
@@ -402,6 +402,7 @@ function syncChrome(){$('#langbtn').textContent=S.lang==='sw'?'SW':'EN';$('#lang
 
 // ---------- router
 function route(){const h=location.hash.replace(/^#\/?/,'')||'map';return h.split('?')[0]}
+let firstRender=true;
 function render(){
  const r=route();const parts=r.split('/');const k=parts[0];let html='';const main=$('#main');main.classList.remove('flush');
  if(k==='map'){if(parts[1]&&D.place(parts[1])){S.placeId=parts[1];S.subId=parts[2]?decodeURIComponent(parts[2]):''}main.classList.add('flush');html=vMap();document.title=`${D.place(S.placeId).name} — ClimatePulse prototype`}
@@ -420,7 +421,7 @@ function render(){
  main.innerHTML=html;renderNav(navRoot(r));fillCounty();syncChrome();
  if(k==='alerts'&&parts[1]==='new')fillSubSel();
  if(k==='community'&&parts[1]==='new'){const t=$('#o-text');if(t)t.addEventListener('input',()=>{$('#o-count').textContent=t.value.length+' / 280'})}
- const h1=$('main h1[tabindex]');if(h1&&!main.dataset.keepFocus){h1.focus({preventScroll:true})}
+ const h1=$('main h1[tabindex]');if(h1&&firstRender===false){h1.focus({preventScroll:true})}firstRender=false;
  if(!(k==='map'&&main.dataset.keepScroll))window.scrollTo(0,0);delete main.dataset.keepScroll;
 }
 function fillSubSel(){const p=$('#f-place'),s=$('#f-sub');const f=()=>{const pl=D.place(p.value);s.innerHTML=`<option value="">${pl&&pl.subs.length?'Whole county':'County level only'}</option>`+(pl?pl.subs.map(x=>`<option>${esc(x)}</option>`).join(''):'');s.disabled=!(pl&&pl.subs.length)};p.addEventListener('change',f);f()}
@@ -454,7 +455,7 @@ document.addEventListener('submit',e=>{
   const email=$('#l-email').value.trim(),pw=$('#l-pw').value,code=$('#l-code').value.trim();let err=false;
   err=bad(f,'email',!EMAIL.test(email))||err;err=bad(f,'pw',pw.length<12)||err;err=bad(f,'code',code!=='123456')||err;
   if(err){const first=$('.field.invalid input',f);if(first)first.focus();toast('Sign-in failed. Check the highlighted fields.',true);return}
-  S.role='operator';toast('Signed in (simulated)');location.hash='#/ops';return}
+  S.role='operator';toast('Signed in (simulated)');if(location.hash==='#/ops')render();else location.hash='#/ops';return}
  if(f.id==='onbform'){
   const o=S.onb;
   if(o.step===1){o.place=$('#b-place').value;o.sub=$('#b-sub').value;o.step=2}

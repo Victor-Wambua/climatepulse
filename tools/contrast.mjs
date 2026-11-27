@@ -20,7 +20,7 @@ const lab=c=>{const [r,g,b]=c;let X=(.4124*r+.3576*g+.1805*b)/.95047,Y=.2126*r+.
 const dE=(a,b)=>Math.hypot(...lab(a).map((v,i)=>v-lab(b)[i]));
 const cvd=[];
 for(const th of ['light','dark'])for(const [n,m] of Object.entries(sims))for(const [a,b] of [['r1','r2'],['r2','r3'],['r3','r4'],['r1','r3'],['r2','r4'],['r1','r4']]){const d=dE(sim(T[th][a],m),sim(T[th][b],m));cvd.push({theme:th,sim:n,pair:a+'/'+b,dE:+d.toFixed(1)})}
-const minE=Math.min(...cvd.map(c=>c.dE));console.log('CVD min pairwise ΔE (level colours, simulated):',minE.toFixed(1),'(<10 means colour alone is NOT enough, which is why shape+label+hatch are mandatory)');
+const minE=Math.min(...cvd.map(c=>c.dE));console.log('CVD min pairwise ΔE (level colours, simulated):',minE.toFixed(1),'(informational: the UI never relies on colour alone; every level also has a distinct shape, number, word and hatch density)');
 cvd.filter(c=>c.dE<10).forEach(c=>console.log('  low-distinct',JSON.stringify(c)));
 let dom=[],total=0,bad=[];
 if(process.argv[2]!=='tokens'){
@@ -28,7 +28,7 @@ if(process.argv[2]!=='tokens'){
  const b=await launch();
  for(const scheme of ['light','dark'])for(const [vn,w,h] of [['desktop',1440,900],['mobile',390,844]]){
   const ctx=await b.newContext({viewport:{width:w,height:h},colorScheme:scheme});const p=await ctx.newPage();
-  for(const r of routes){await p.goto(BASE+'prototype/#/'+r);await p.waitForTimeout(250);
+  for(const rr of routes){const [r,sc]=rr.split('@');await p.goto(BASE+'prototype/#/'+r);await p.waitForTimeout(150);await p.evaluate(([r,sc])=>{window.__CP.S.scenario=sc||'normal';window.__CP.S.role=r.startsWith('ops')?'operator':'public';window.__CP.render()},[r,sc]);await p.waitForTimeout(150);
    const res=await p.evaluate(()=>{
     const parse=c=>{const m=c.match(/[\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2],a:m.length>3?m[3]:1}};
     const lin=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};const Lm=c=>.2126*lin(c.r)+.7152*lin(c.g)+.0722*lin(c.b);
@@ -38,7 +38,7 @@ if(process.argv[2]!=='tokens'){
     for(const el of document.querySelectorAll('body *')){if(el.closest('svg')&&!el.matches('text,tspan'))continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const r0=el.getBoundingClientRect();if(!r0.width||!r0.height)continue;const t=[...el.childNodes].filter(x=>x.nodeType===3&&x.textContent.trim()).length;if(!t)continue;
      const fg=parse(cs.color);const bg=bgOf(el);const f=over(fg,bg);const a=Lm(f),b2=Lm(bg);const ratio=(Math.max(a,b2)+.05)/(Math.min(a,b2)+.05);const fs=parseFloat(cs.fontSize),bold=+cs.fontWeight>=700;const min=(fs>=24||(fs>=18.66&&bold))?3:4.5;n++;if(ratio<min)bad.push({text:el.textContent.trim().slice(0,32),ratio:+ratio.toFixed(2),min,cls:String(el.className.baseVal??el.className)})}
     return{n,bad}});
-   total+=res.n;res.bad.forEach(x=>bad.push({...x,scheme,vn,route:r}))}
+   total+=res.n;res.bad.forEach(x=>bad.push({...x,scheme,vn,route:rr}))}
   await ctx.close()}
  await b.close();
  console.log('rendered text samples:',total,'below threshold:',bad.length);
