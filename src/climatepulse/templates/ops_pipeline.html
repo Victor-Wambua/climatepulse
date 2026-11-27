@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Alert pipeline{% endblock %}
+{% block content %}<div class="page"><h1 tabindex="-1">Alert pipeline</h1>{% include "_opstabs.html" %}<p>Each CAP message passes eight checks. Only accepted messages can become official warnings or alerts.</p>{% include "_msgs.html" %}</div>{% endblock %}

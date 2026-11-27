@@ -32,6 +32,18 @@ env.filters["tojson_safe"] = lambda v: json.dumps(v).replace("<", "\\u003c")
 env.filters["hhmm"] = lambda d: d.astimezone(EAT).strftime("%H:%M") if d else "—"
 env.filters["datetime_eat"] = lambda d: d.astimezone(EAT).strftime("%d %b %H:%M") if d else "—"
 
+from datetime import UTC  # noqa: E402
+
+from jinja2 import pass_context  # noqa: E402
+
+
+@pass_context
+def _ago(ctx, d):  # type: ignore[no-untyped-def]
+    return ago(d, ctx.get("now") or datetime.now(UTC))
+
+
+env.globals["ago"] = _ago
+
 NAV = [("map", "/map", "i-map", "Map"), ("sector", "/sector/farmer", "i-sector", "Sectors"), ("alerts", "/alerts", "i-bell", "Alerts"),
        ("history", "/history", "i-chart", "History"), ("prepare", "/prepare", "i-shield", "Prepare"), ("community", "/community", "i-people", "Community")]
 TABBAR = [("map", "/map", "i-map", "Map"), ("sector", "/sector/farmer", "i-sector", "Sectors"), ("alerts", "/alerts", "i-bell", "Alerts"),
@@ -56,7 +68,6 @@ def render(request: Request, name: str, ctx: dict[str, Any] | None = None, *, db
         "request": request, "user": user, "csrf": csrf_token(request), "now": now, "active": active, "nav": NAV, "tabbar": TABBAR,
         "counties": counties, "subs": subs, "county": county, "sub": sub, "generated_iso": now.isoformat(), "generated_label": fmt_eat(now),
         "places_json": counties_json(db), "tiles_on": bool(st.settings.tiles_url), "env_name": st.settings.env, "wide": wide,
-        "ago": lambda d: ago(d, now),
     }
     from ..models import Source
 

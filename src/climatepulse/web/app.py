@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from .. import __version__
@@ -103,8 +104,8 @@ def create_app(settings: Settings | None = None, clock: Clock | None = None, ses
                 c.advance(minutes=float(body["advance_minutes"]))
             return {"now": c.now().isoformat()}
 
-    @app.exception_handler(HTTPException)
-    async def http_exc(request: Request, exc: HTTPException):  # type: ignore[no-untyped-def]
+    @app.exception_handler(StarletteHTTPException)
+    async def http_exc(request: Request, exc: StarletteHTTPException):  # type: ignore[no-untyped-def]
         if exc.status_code in (301, 302, 303, 307, 308):
             return Response(status_code=exc.status_code, headers=exc.headers)
         wants_json = request.url.path.startswith("/api") or "application/json" in request.headers.get("accept", "")

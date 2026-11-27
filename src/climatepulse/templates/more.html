@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}More{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">More</h1><ul style="list-style:none;padding:0">
+{% for h,l in [('/history','History'),('/community','Community'),('/sources','Sources'),('/settings','Settings'),('/start','Setup guide'),('/login','Operator / sign in')] %}<li><a class="btn sec plain" style="width:100%;margin-bottom:8px" href="{{ h }}">{{ l }}</a></li>{% endfor %}</ul></div>
+{% endblock %}

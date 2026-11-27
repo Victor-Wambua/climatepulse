@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Deliveries{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Deliveries</h1>{% include "_opstabs.html" %}
+ <div class="tablewrap"><table><caption class="sr">Deliveries</caption><thead><tr><th>ID</th><th>Alert</th><th>Channel</th><th>Status</th><th>Attempts</th><th>Timeline</th><th></th></tr></thead><tbody>
+ {% for d in rows %}<tr><td>{{ d.id }}</td><td>{{ d.alert.id }}: {{ d.alert.subject[:60] }}</td><td>{{ d.channel }}</td><td>{{ m.status_chip(d.status.value) }}<div class="sec-note">{{ d.reason }}</div></td><td>{{ d.attempts }}</td>
+  <td><ol class="timeline">{% for a in d.attempts_log %}<li>{{ a.at|hhmm }} {{ a.outcome }}: {{ a.detail }}</li>{% endfor %}</ol></td>
+  <td>{% if d.status.value in ('failed','bounced') %}<form class="inline-form" method="post" action="/ops/deliveries/{{ d.id }}/retry">{{ m.csrf_field(csrf) }}<button class="btn sm" type="submit">Retry</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="7">None.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

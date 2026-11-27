@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Prepare{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Prepare</h1>
+ <p class="banner info">{{ m.ico('i-info') }}<span>Guidance below is a <strong>draft</strong> until a named reviewer approves it and a source is cited. Approved items show the reviewer and date.</span></p>
+ {% for hz, items in grouped.items() %}<section class="sect"><h2>{{ m.ico(HAZARD_ICON[hz]) }} {{ HAZARD_LABEL[hz] }}</h2>
+  {% for g in items %}<details><summary>{{ g.text[:80] }}{{ '…' if g.text|length > 80 }} <span class="chip {{ 'ok' if g.status=='approved' else 'draft' }}">{{ 'Reviewed' if g.status=='approved' else 'Draft' }}</span></summary>
+   <p>{{ g.text }}</p><p class="sec-note">For: {{ g.sector }}. Source: {{ g.citation }}. {% if g.status=='approved' %}Reviewed by {{ g.reviewer }} on {{ g.reviewed_on|eat }}.{% else %}Not yet reviewed.{% endif %}</p></details>{% endfor %}</section>{% endfor %}
+ <section class="sect"><h2>{{ m.ico('i-sms') }} Emergency contacts</h2>
+  <div class="tablewrap"><table><caption class="sr">Emergency contacts</caption><thead><tr><th>Organisation</th><th>Number</th><th>Scope</th><th>Status</th></tr></thead><tbody>
+  {% for c in contacts %}<tr><td>{{ c.name }}</td><td>{{ c.number }}</td><td>{{ c.scope }}</td><td>{% if c.verified %}<span class="chip ok">Verified</span> <span class="sec-note">Source: {{ c.source_citation }}</span>{% else %}<span class="chip draft">Unverified</span> <span class="sec-note">Do not rely on this entry.</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div></section></div>
+{% endblock %}

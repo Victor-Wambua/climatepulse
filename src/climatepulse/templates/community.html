@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Community observations{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Community observations</h1>
+ <p>Reports from people nearby: <strong>unverified</strong> and never an official warning. <a href="/community?county={{ county.id }}{{ '' if show_all else '&all=1' }}">{{ 'Only ' ~ county.name if show_all else 'Show all counties' }}</a></p>
+ <p><a class="btn plain" href="/community/new?county={{ county.id }}">{{ m.ico('i-plus') }} Report what you see</a></p>
+ <div class="risk-list">{% for o in obs %}{{ m.obs_card(o) }}{% else %}<p class="muted">No reports yet.</p>{% endfor %}</div></div>
+{% endblock %}

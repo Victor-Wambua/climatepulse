@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page" style="max-width:560px"><h1 tabindex="-1">Settings</h1>
+ <p class="muted">Stored only in this browser.</p>
+ <div class="field"><label for="set-theme">Theme</label><select id="set-theme"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+ <div class="field"><label class="opt"><input type="checkbox" id="set-lite"> Lite mode (no map, smaller pages)</label></div>
+ <p class="sec-note">Kiswahili interface strings are not implemented (draft level names exist only in the data layer). To manage alerts, use your private subscription link or <a href="/account">account</a>.</p></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Report an observation{% endblock %}
+{% block content %}
+<div class="page" style="max-width:640px"><h1 tabindex="-1">Report what you see</h1>
+ <p class="banner info">{{ m.ico('i-comm') }}<span>Your report will be shown as an <strong>unverified community observation</strong>, not an official warning. Do not include phone numbers or personal details.</span></p>
+ <form method="post" action="/community/new" enctype="multipart/form-data" novalidate>{{ m.csrf_field(csrf) }}
+  <div class="field {{ 'invalid' if errors.place }}"><label for="o-place">County</label><select id="o-place" name="place">{% for c in counties %}<option value="{{ c.id }}" {{ 'selected' if c.id==(values.place or county.id) }}>{{ c.name }}</option>{% endfor %}</select>{{ m.field_err(errors,'place') }}</div>
+  <div class="field {{ 'invalid' if errors.kind }}"><label for="o-kind">What did you see?</label><select id="o-kind" name="kind">{% for k,l in kinds.items() %}<option value="{{ k }}" {{ 'selected' if values.kind==k }}>{{ l }}</option>{% endfor %}</select>{{ m.field_err(errors,'kind') }}</div>
+  <div class="field {{ 'invalid' if errors.text }}"><label for="o-text">Description (10–280 characters)</label><textarea id="o-text" name="text" maxlength="280" aria-describedby="e-text">{{ values.text or '' }}</textarea><div class="counter"><span id="o-count">0</span>/280</div>{{ m.field_err(errors,'text') }}</div>
+  <div class="field {{ 'invalid' if errors.photo }}"><label for="o-photo">Photo (optional, JPEG or PNG, up to {{ max_mb }} MB)</label>
+   {% if user %}<input id="o-photo" name="photo" type="file" accept="image/jpeg,image/png"><div class="hint">Location data and other hidden information in the photo is removed. Photos are shown only after review.</div>{% else %}<p class="hint"><a href="/login?next=/community/new">Sign in</a> to attach a photo.</p>{% endif %}{{ m.field_err(errors,'photo') }}</div>
+  <button class="btn" type="submit">Submit report</button></form></div>
+{% endblock %}

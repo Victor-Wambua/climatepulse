@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Account{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Your account</h1><p>{{ user.email }} · role: {{ user.role.value }}</p>
+ <h2>Subscriptions</h2>{% for s in subs %}<div class="panelbox" style="margin-bottom:8px">{{ s.place.name }}: {{ s.hazards|join(', ') }}, level {{ s.min_level }}+, {{ s.channels|join(' + ') }}</div>{% else %}<p class="muted">None.</p>{% endfor %}
+ <p><a class="btn plain" href="/alerts/new">Add a subscription</a></p>
+ <form method="post" action="/logout">{{ m.csrf_field(csrf) }}<button class="btn ghost" type="submit">Sign out</button></form></div>
+{% endblock %}

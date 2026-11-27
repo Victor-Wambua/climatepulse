@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Guidance review{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Guidance and contacts review</h1>{% include "_opstabs.html" %}
+ {% for g in items %}<form class="panelbox" method="post" action="/ops/content/guidance/{{ g.id }}" style="margin-bottom:8px">{{ m.csrf_field(csrf) }}<p>{{ g.text }} <span class="chip {{ 'ok' if g.status=='approved' else 'draft' }}">{{ g.status }}</span></p>
+  <div class="row"><input name="reviewer" aria-label="Reviewer" placeholder="Named reviewer" value="{{ g.reviewer }}"><input name="citation" aria-label="Citation" placeholder="Citation" value="{{ g.citation }}"><input name="citation_url" aria-label="Citation URL" placeholder="URL"><button class="btn sm" name="action" value="approve" type="submit">Approve</button><button class="btn ghost sm" name="action" value="draft" type="submit">Back to draft</button></div></form>{% endfor %}
+ <h2>Contacts</h2>{% for c in contacts %}<form class="panelbox" method="post" action="/ops/content/contact/{{ c.id }}" style="margin-bottom:8px">{{ m.csrf_field(csrf) }}<p>{{ c.name }} <span class="chip {{ 'ok' if c.verified else 'draft' }}">{{ 'verified' if c.verified else 'unverified' }}</span></p>
+  <div class="row"><input name="number" aria-label="Number" placeholder="Number" value="{{ c.number if c.verified else '' }}"><input name="source_citation" aria-label="Official source" placeholder="Official source" value="{{ c.source_citation }}"><input name="source_url" aria-label="Source URL" placeholder="URL"><button class="btn sm" type="submit">Mark verified</button></div></form>{% endfor %}</div>
+{% endblock %}

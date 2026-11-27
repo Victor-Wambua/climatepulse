@@ -32,6 +32,15 @@ PII = re.compile(r"\d[\d\s\-]{7,}\d")
 
 def _place(request: Request, db: Session) -> tuple[Place, Place | None]:
     q = request.query_params
+    if q.get("near"):
+        try:
+            la, lo = (float(x) for x in q["near"].split(",")[:2])
+            from ..geo import haversine_km
+
+            best = min(db.scalars(select(Place).where(Place.kind == "county")), key=lambda c: haversine_km((c.lat, c.lon), (la, lo)))
+            return best, None
+        except (ValueError, TypeError):
+            pass
     county = q.get("county") or request.cookies.get("cp_county")
     sub = q.get("sub") if "county" in q else request.cookies.get("cp_sub")
     return views.resolve_place(db, county, sub)
@@ -287,3 +296,13 @@ def original_cap(rid: int, request: Request, db: Session = Depends(get_db), user
         raise HTTPException(404)
     county, sub = _place(request, db)
     return render(request, "cap.html", dict(risk=risk, voice=Voice), db=db, user=user, active="map", county=county, sub=sub)
+
+
+@router.get("/search", include_in_schema=False)
+def search(request: Request, q: str = "", db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+    like = f"%{q.strip().lower()[:40]}%"
+    hit = db.scalars(select(Place).where(Place.name.ilike(like)).order_by(Place.kind, Place.name)).first() if q.strip() else None
+    if hit is None:
+        request.session["flash"] = f"No place matched “{q.strip()[:40]}”. Try a county name."
+        return RedirectResponse("/map", status_code=303)
+    return RedirectResponse(f"/map?county={hit.parent_id or hit.id}&sub={hit.id if hit.parent_id else ''}", status_code=303)

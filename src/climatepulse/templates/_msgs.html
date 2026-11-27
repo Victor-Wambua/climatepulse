@@ -1,0 +1,4 @@
+<div class="tablewrap"><table><caption class="sr">Ingested messages</caption><thead><tr><th>ID</th><th>Message</th><th>Result</th><th>Checks</th></tr></thead><tbody>
+{% for g in msgs %}<tr><td>{{ g.id }}</td><td><span class="mono">{{ g.cap_identifier or '(unparsed)' }}</span><div class="sec-note">{{ g.sender }} · {{ g.retrieved_at|datetime_eat }}</div></td>
+ <td><span class="chip {{ 'ok' if g.result=='accepted' else 'bad' }}">{{ m.ico('i-check' if g.result=='accepted' else 'i-x') }} {{ g.result }}</span><div class="sec-note">{{ g.reasons|join(', ') }}</div></td>
+ <td>{% for c in g.checks %}<div class="checkrow">{{ m.ico('i-check' if c.ok else 'i-x') }} <span>{{ c.name }}: {{ 'pass' if c.ok else 'FAIL' }}{{ ' (' ~ c.detail ~ ')' if c.detail }}</span></div>{% endfor %}</td></tr>{% else %}<tr><td colspan="4">None.</td></tr>{% endfor %}</tbody></table></div>

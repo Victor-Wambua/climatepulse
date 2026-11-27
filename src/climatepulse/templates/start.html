@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Set up{% endblock %}
+{% block content %}
+<div class="page" style="max-width:560px"><h1 tabindex="-1">Set up your place</h1>
+ <form method="post" action="/start">{{ m.csrf_field(csrf) }}
+  <div class="field"><label for="s-c">County</label><select id="s-c" name="county">{% for c in counties %}<option value="{{ c.id }}" {{ 'selected' if c.id==county.id }}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="s-s">Subcounty</label><select id="s-s" name="sub"><option value="">Whole county</option>{% for s in subs %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+  <fieldset class="field"><legend>You are a…</legend><div class="opts">{% for k,l in sectors %}<label class="opt"><input type="radio" name="sector" value="{{ k }}" {{ 'checked' if k=='community' }}> {{ l }}</label>{% endfor %}</div></fieldset>
+  <button class="btn" type="submit">Show my place</button></form></div>
+{% endblock %}

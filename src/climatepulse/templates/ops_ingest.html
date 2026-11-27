@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Ingest CAP{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Ingest a CAP message</h1>{% include "_opstabs.html" %}
+ <p>Offline ingestion of a CAP 1.2 message (no network). Live feeds are only fetched by the CLI.</p>
+ {% if result %}<div class="banner {{ 'ok' if result.accepted else 'bad' }}" role="status"><div><h2>{{ 'Accepted' if result.accepted else 'Rejected' }}</h2>{% if engine_result %}<p>Alert engine: {{ engine_result.official_generated }} official alert(s) generated, {{ engine_result.dispatched }} deliveries dispatched (sandbox).</p>{% endif %}</div></div>{% set msgs=[result.message] %}{% include "_msgs.html" %}{% endif %}
+ <form method="post" action="/ops/ingest" enctype="multipart/form-data">{{ m.csrf_field(csrf) }}
+  <div class="field"><label for="i-src">Source</label><select id="i-src" name="source">{% for s in cap_sources %}<option value="{{ s.id }}">{{ s.name }}{{ ' (synthetic)' if s.is_synthetic }}{{ ' (disabled)' if not s.enabled }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="i-fx">Synthetic fixture (synthetic source only)</label><select id="i-fx" name="fixture"><option value="">None: use XML below</option>{% for f in fixtures %}<option value="{{ f }}">{{ f }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="i-xml">CAP XML</label><textarea id="i-xml" name="xml" class="mono" rows="8"></textarea></div>
+  <div class="field"><label for="i-f">or file</label><input id="i-f" type="file" name="xml_file" accept=".xml,text/xml"></div>
+  <button class="btn" type="submit">Run pipeline</button></form></div>
+{% endblock %}

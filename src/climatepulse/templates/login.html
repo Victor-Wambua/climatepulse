@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="page" style="max-width:460px"><h1 tabindex="-1">Sign in</h1>
+ {% if errors.form %}<div class="banner bad" role="alert">{{ m.ico('i-warn') }}<span>{{ errors.form }}</span></div>{% endif %}
+ <form method="post" action="/login">{{ m.csrf_field(csrf) }}<input type="hidden" name="next" value="{{ next }}">
+  <div class="field"><label for="l-e">Email</label><input id="l-e" name="email" type="email" autocomplete="username" value="{{ email }}" required></div>
+  <div class="field"><label for="l-p">Password</label><input id="l-p" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn" type="submit">Continue</button></form>
+ <p>Operators and administrators confirm with an authenticator code next. <a href="/register">Create an account</a></p></div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Rainfall history{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Historical comparison</h1>
+ <p class="banner info">{{ m.ico('i-info') }}<span>{{ src.attribution if src }}. Dataset: <strong>synthetic, not CHIRPS</strong>. A CHIRPS v3 summary CSV can be loaded with the same adapter.</span></p>
+ <form method="get" class="row" style="margin-bottom:var(--s4)">
+  <label for="hp">Place</label><select id="hp" name="place">{% for p in avail %}<option value="{{ p.id }}" {{ 'selected' if p.id==place_id }}>{{ p.name }}</option>{% endfor %}</select>
+  <label for="hs">Season</label><select id="hs" name="season"><option value="OND" {{ 'selected' if season=='OND' }}>Oct–Dec (short rains)</option><option value="MAM" {{ 'selected' if season=='MAM' }}>Mar–May (long rains)</option></select>
+  <label for="hc">Compare with</label><select id="hc" name="compare"><option value="average">Average of other years</option><option value="2019" {{ 'selected' if compare=='2019' }}>2019</option></select>
+  <input type="hidden" name="year" value="{{ year }}"><button class="btn sm" type="submit">Compare</button></form>
+ {% if error %}<div class="banner bad" role="alert">{{ m.ico('i-warn') }}<span>{{ error }}. This is a data gap.</span></div>{% elif res %}
+ <h2>{{ res.pct_of_baseline }}% of average: {{ res.verdict }}</h2>
+ <p>Season to date for {{ year }} is {{ res.season_total }} mm against {{ res.baseline_total }} mm in the baseline ({{ res.notes|join(' ') }}). The latest dekad may be incomplete.</p>
+ {% set W=560 %}{% set Hh=220 %}{% set mx=([res.p90|max, res.series|select|max, res.baseline|max]|max) or 1 %}
+ <svg class="climg" viewBox="0 0 {{ W }} {{ Hh+30 }}" role="img" aria-label="Bars of dekadal rainfall for this season with a dashed baseline line and a shaded 10th to 90th percentile band. A data table follows.">
+  {% for i in range(res.dekads|length) %}{% set bw=W/res.dekads|length %}{% set x=i*bw %}
+   <rect class="bd" x="{{ x+4 }}" y="{{ Hh - res.p90[i]/mx*Hh }}" width="{{ bw-8 }}" height="{{ (res.p90[i]-res.p10[i])/mx*Hh }}"/>
+   {% if res.series[i] is not none %}<rect class="ob" x="{{ x+10 }}" y="{{ Hh - res.series[i]/mx*Hh }}" width="{{ bw-20 }}" height="{{ res.series[i]/mx*Hh }}"/>{% endif %}
+   <line class="nm" x1="{{ x+4 }}" x2="{{ x+bw-4 }}" y1="{{ Hh - res.baseline[i]/mx*Hh }}" y2="{{ Hh - res.baseline[i]/mx*Hh }}"/>
+   <text x="{{ x+bw/2 }}" y="{{ Hh+16 }}" text-anchor="middle">D{{ res.dekads[i] }}</text>{% endfor %}
+  <line class="gr" x1="0" x2="{{ W }}" y1="{{ Hh }}" y2="{{ Hh }}"/></svg>
+ <p class="sec-note">Bars: this year. Dashed line: baseline. Shaded: 10th–90th percentile of baseline years.</p>
+ <details><summary>Data table</summary><div class="tablewrap"><table><caption class="sr">Dekadal rainfall</caption><thead><tr><th>Dekad</th><th>Observed mm</th><th>Baseline mm</th><th>P10</th><th>P90</th></tr></thead><tbody>
+  {% for i in range(res.dekads|length) %}<tr><td>{{ res.dekads[i] }}</td><td>{{ res.series[i] if res.series[i] is not none else 'not yet' }}</td><td>{{ res.baseline[i] }}</td><td>{{ res.p10[i] }}</td><td>{{ res.p90[i] }}</td></tr>{% endfor %}</tbody></table></div></details>
+ <h2>Reported impacts</h2>
+ {% for i in res.impacts %}<div class="panelbox"><p>{{ i.description }}</p><p class="sec-note">Dekad {{ i.dekad }}: {{ i.dekad_rain_mm }} mm ({{ i.dekad_pct }}% of baseline). Source: {{ i.source_credit }} · {{ i.data_class }}</p></div>{% else %}<p class="muted">No reported impacts recorded for this season. That does not mean none occurred.</p>{% endfor %}
+ <h2>Reproducibility</h2>
+ <dl class="facts"><dt>Dataset</dt><dd>{{ res.dataset }} {{ res.version }}</dd><dt>Method</dt><dd>rain-compare-v1</dd><dt>Inputs hash</dt><dd class="mono">{{ res.inputs_hash }}</dd><dt>Result checksum</dt><dd class="mono">{{ res.checksum }}</dd><dt>Parameters</dt><dd class="mono">{{ res.params|tojson_safe }}</dd></dl>
+ <a class="btn sec sm plain" href="/history.csv?place={{ place_id }}&season={{ season }}&year={{ year }}&compare={{ compare }}">{{ m.ico('i-download') }} Export CSV</a>
+ {% endif %}</div>
+{% endblock %}
