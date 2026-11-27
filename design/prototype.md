@@ -31,7 +31,7 @@ Everything: the clock is fixed at **27 Nov 2026 09:00 EAT** so stale and expiry 
 |---|---|
 | Playwright click-through (`tools/clickthrough.mjs`), headless Chromium, 4 viewports (1440 desktop, 820 tablet, 390 and 320 phones) | **526 / 526 checks passed**, **0 console or page errors** |
 | Contrast (`tools/contrast.mjs`) | 108 token pairs (light + dark): 0 failures; 11,920 rendered text samples across 28 route/state variants × light/dark × desktop/phone: 0 below threshold |
-| Screenshots (`tools/shots.mjs`) | 62 PNGs in `design/screenshots/`, viewed and issues fixed during the session |
+| Screenshots (`tools/shots.mjs`) | 60 PNGs in `design/screenshots/`, viewed and issues fixed during the session |
 Defects found and fixed by verification: absolutely positioned screen-reader text inside tables widened the whole page on phones; the selects row overflowed at 320 px; polygon tags overlapped markers; the in-progress chart label collided with the bar; skip link was not the first focus stop after load; operator sign-in did not re-render when the hash did not change.
 Raw results: `screenshots/clickthrough-results.json`, `screenshots/contrast-results.json`.
 
