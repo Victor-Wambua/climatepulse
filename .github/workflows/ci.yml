@@ -1,0 +1,17 @@
+# Not pushed anywhere; provided for when a remote exists.
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests
+      - run: uv run mypy src
+      - run: uv run bandit -q -r src
+      - run: uv run pip-audit --skip-editable
+      - run: uv run pytest --cov --cov-fail-under=85
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run pytest tests/e2e -m e2e

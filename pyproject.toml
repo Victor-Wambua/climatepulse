@@ -27,7 +27,7 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q -p no:cacheprovider"
+addopts = "-q -p no:cacheprovider -m \"not e2e\""
 markers = ["e2e: browser tests (need a running dev server)"]
 
 [tool.coverage.run]

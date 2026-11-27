@@ -40,7 +40,7 @@ def cap_fixture_text(name: str, now: datetime, *, sent_ago_h: float = 1.0, onset
 
 
 def make_forecast_json(place_lat: float, place_lon: float, now: datetime, profile: str, seed: int) -> dict:
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # nosec B311 - synthetic fixture generator
     base_t = {"hot": 36.0, "wet": 24.0, "calm": 26.0, "cool": 21.0}[profile]
     days, tmax, tmin, rain, gust, prob = [], [], [], [], [], []
     for i in range(7):
@@ -70,7 +70,7 @@ RAIN_PLACES = {"nairobi": 1.0, "kisumu": 1.2, "garissa": 0.6, "turkana": 0.35, "
 
 def make_rainfall_csv(seed: int = 7, first_year: int = 2005, last_year: int = 2026, last_complete_dekad_last_year: int = 32) -> str:
     """Synthetic dekadal rainfall (NOT CHIRPS). Deterministic given the seed."""
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # nosec B311 - synthetic fixture generator
     lines = ["place_id,year,dekad,rain_mm"]
     shape = {28: 14, 29: 18, 30: 24, 31: 22, 32: 20, 33: 18, 34: 16, 35: 14, 36: 12, 7: 20, 8: 24, 9: 30, 10: 36, 11: 40, 12: 36, 13: 28, 14: 20, 15: 14}
     for pid, scale in RAIN_PLACES.items():

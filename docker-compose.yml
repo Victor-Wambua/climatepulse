@@ -1,0 +1,24 @@
+# NOT RUN on the dev machine (no Docker/Postgres here). Staging template.
+# Requires a Postgres driver (add `psycopg[binary]` to dependencies before building: not installed locally, so Postgres is untested).
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: climatepulse, POSTGRES_USER: climatepulse, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set in .env}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U climatepulse"], interval: 10s, retries: 5 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      CP_ENV: staging
+      CP_DATABASE_URL: "postgresql+psycopg://climatepulse:${POSTGRES_PASSWORD}@db:5432/climatepulse"
+      CP_SECRET_KEY: "${CP_SECRET_KEY:?set in .env}"
+      CP_COOKIE_SECURE: "true"
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [uploads:/data/uploads]
+  scheduler:   # evaluates alerts every minute (replace with cron/systemd timer if preferred)
+    build: .
+    depends_on: [app]
+    environment: { CP_ENV: staging, CP_DATABASE_URL: "postgresql+psycopg://climatepulse:${POSTGRES_PASSWORD}@db:5432/climatepulse", CP_SECRET_KEY: "${CP_SECRET_KEY}" }
+    command: ["sh", "-c", "while true; do climatepulse evaluate-alerts; sleep 60; done"]
+volumes: { pgdata: {}, uploads: {} }

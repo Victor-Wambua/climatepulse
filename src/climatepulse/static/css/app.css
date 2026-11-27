@@ -34,3 +34,5 @@ a.mk{cursor:pointer}
 @media (max-width:900px){.top .selects select{max-width:none}}
 .mkn.on-1{fill:var(--on-r1)}.mkn.on-2{fill:var(--on-r2)}.mkn.on-3{fill:var(--on-r3)}.mkn.on-4{fill:var(--on-r4)}.mkn.on-0{fill:var(--ink)}
 .map .mk.hollow .mkn{fill:var(--ink)}
+.mono,dd{overflow-wrap:anywhere}
+.layers a,.layers a:hover{text-decoration:none}.layers a.chip{color:var(--ink)}.layers a.chip.info{color:var(--info)}
