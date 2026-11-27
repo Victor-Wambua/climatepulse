@@ -38,7 +38,7 @@ from jinja2 import pass_context  # noqa: E402
 
 
 @pass_context
-def _ago(ctx, d):  # type: ignore[no-untyped-def]
+def _ago(ctx, d):
     return ago(d, ctx.get("now") or datetime.now(UTC))
 
 
@@ -75,4 +75,4 @@ def render(request: Request, name: str, ctx: dict[str, Any] | None = None, *, db
     base["flash"] = request.session.pop("flash", None)
     base.update(ctx or {})
     resp = templates.TemplateResponse(request, name, base, status_code=status)
-    return resp  # type: ignore[no-any-return]
+    return resp

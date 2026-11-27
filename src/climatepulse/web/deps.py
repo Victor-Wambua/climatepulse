@@ -53,7 +53,7 @@ class AppState:
 
 
 def state(request: Request) -> AppState:
-    return request.app.state.cp  # type: ignore[no-any-return]
+    return request.app.state.cp
 
 
 def get_db(request: Request) -> Iterator[Session]:
@@ -88,7 +88,7 @@ def csrf_token(request: Request) -> str:
     return str(tok)
 
 
-async def read_form(request: Request):  # type: ignore[no-untyped-def]
+async def read_form(request: Request):
     """Parse a form body and verify its CSRF token. Use for every state-changing browser POST."""
     form = await request.form()
     sent = str(form.get("csrf_token", "")) or request.headers.get("x-csrf-token", "")
@@ -119,7 +119,7 @@ def current_user(request: Request, db: Session = Depends(get_db)) -> User | None
     return user
 
 
-def require_roles(*roles: Role):  # type: ignore[no-untyped-def]
+def require_roles(*roles: Role):
     def dep(request: Request, user: User | None = Depends(current_user)) -> User:
         if user is None:
             if request.method == "GET":

@@ -94,7 +94,7 @@ def make_rainfall_csv(seed: int = 7, first_year: int = 2005, last_year: int = 20
 
 def seed_rainfall(s: Session) -> int:
     rows = parse_rainfall_csv(make_rainfall_csv())
-    n = load_rainfall(s, "SYNTHETIC-CHIRPS-STYLE", "synthetic-v1", rows)
+    load_rainfall(s, "SYNTHETIC-CHIRPS-STYLE", "synthetic-v1", rows)
     if not s.scalar(select(ReportedImpact.id)):
         imps = [
             ("kisumu", 2026, 30, "Flooded homes and a closed access road near the lake shore reported by the county (synthetic example).", "Synthetic example, not a real report"),
@@ -110,7 +110,8 @@ def seed_rainfall(s: Session) -> int:
 
 def seed_forecasts(s: Session, clock: Clock) -> int:
     src = s.get(Source, "synthetic-forecast")
-    assert src is not None
+    if src is None:
+        raise RuntimeError("src missing")
     now = clock.now()
     profiles = {"nairobi": "wet", "machakos": "wet", "kitui": "wet", "turkana": "hot", "marsabit": "hot", "mandera": "hot", "wajir": "hot"}
     n = 0
@@ -164,7 +165,8 @@ def seed_demo(s: Session, clock: Clock, settings: Settings, *, demo_password: st
     seed_rainfall(s)
     seed_forecasts(s, clock)
     cap_src = s.get(Source, "synthetic-cap")
-    assert cap_src is not None
+    if cap_src is None:
+        raise RuntimeError("cap_src missing")
     cap_src.last_attempt_at = now
     accepted = 0
     for i, name in enumerate(CAP_FIXTURES):
@@ -173,7 +175,8 @@ def seed_demo(s: Session, clock: Clock, settings: Settings, *, demo_password: st
     cap_src.last_success_at = now
     for sid in ("synthetic-forecast", "synthetic-rainfall"):
         src = s.get(Source, sid)
-        assert src is not None
+        if src is None:
+            raise RuntimeError("src missing")
         src.last_success_at = now
     seed_observations(s, clock)
     if demo_password:

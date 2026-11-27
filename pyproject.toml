@@ -41,10 +41,11 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
-ignore = ["S101", "E501"]
+ignore = ["S101", "E501", "B008"]  # B008: FastAPI Depends() idiom
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "B"]
+"src/climatepulse/seed.py" = ["S311"]  # seeded RNG for synthetic fixtures only
 
 [tool.mypy]
 python_version = "3.12"
@@ -52,7 +53,6 @@ strict = false
 check_untyped_defs = true
 warn_unused_ignores = true
 ignore_missing_imports = true
-plugins = ["sqlalchemy.ext.mypy.plugin"]
 
 [dependency-groups]
 dev = [

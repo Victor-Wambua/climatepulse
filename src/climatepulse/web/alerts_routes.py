@@ -21,7 +21,7 @@ from .render import render
 router = APIRouter()
 
 
-def _intlist(form, key):  # type: ignore[no-untyped-def]
+def _intlist(form, key):
     return [str(v) for v in form.getlist(key)]
 
 
@@ -30,21 +30,21 @@ def _hour(v: str) -> int | None:
 
 
 @router.get("/alerts", include_in_schema=False)
-def alerts_home(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def alerts_home(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = views.resolve_place(db, request.query_params.get("county") or request.cookies.get("cp_county"), None)
     subs = list(db.scalars(select(Subscription).where(Subscription.user_id == user.id, Subscription.active.is_(True)))) if user else []
     return render(request, "alerts.html", dict(subs=subs, tab="subs"), db=db, user=user, active="alerts", county=county, sub=sub)
 
 
 @router.get("/alerts/new", include_in_schema=False)
-def alerts_new(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def alerts_new(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = views.resolve_place(db, request.query_params.get("county") or request.cookies.get("cp_county"), request.query_params.get("sub"))
     return render(request, "alert_new.html", dict(errors={}, v=dict(hazards=[], channels=["email"], min_level=1, place=(sub or county).id), tab="new",
                                                   hazard_opts=views.hazard_options()), db=db, user=user, active="alerts", county=county, sub=sub)
 
 
 @router.post("/alerts/new", include_in_schema=False)
-async def alerts_create(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+async def alerts_create(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     st = state(request)
     form = await read_form(request)
     rate_limit(request, "subscribe", 10, 3600)
@@ -79,7 +79,7 @@ def _sub_by_token(db: Session, request: Request, token: str) -> Subscription:
 
 
 @router.get("/alerts/manage/{token}", include_in_schema=False)
-def manage(token: str, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def manage(token: str, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     rate_limit(request, "manage", 60, 600)
     sub = _sub_by_token(db, request, token)
     dels = list(db.scalars(select(Delivery).where(Delivery.subscription_id == sub.id).order_by(Delivery.id.desc()).limit(50)))
@@ -88,7 +88,7 @@ def manage(token: str, request: Request, db: Session = Depends(get_db), user: Us
 
 
 @router.get("/alerts/manage/{token}/export.json", include_in_schema=False)
-def manage_export(token: str, request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def manage_export(token: str, request: Request, db: Session = Depends(get_db)):
     sub = _sub_by_token(db, request, token)
     dels = list(db.scalars(select(Delivery).where(Delivery.subscription_id == sub.id)))
     return JSONResponse({
@@ -100,7 +100,7 @@ def manage_export(token: str, request: Request, db: Session = Depends(get_db)): 
 
 
 @router.post("/alerts/manage/{token}/delete", include_in_schema=False)
-async def manage_delete(token: str, request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+async def manage_delete(token: str, request: Request, db: Session = Depends(get_db)):
     st = state(request)
     form = await read_form(request)
     sub = _sub_by_token(db, request, token)
@@ -118,7 +118,7 @@ async def manage_delete(token: str, request: Request, db: Session = Depends(get_
 
 
 @router.get("/alerts/history", include_in_schema=False)
-def alerts_history(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def alerts_history(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = views.resolve_place(db, request.query_params.get("county") or request.cookies.get("cp_county"), None)
     show_all = request.query_params.get("all") == "1"
     q = select(Alert).order_by(Alert.created_at.desc()).limit(60)
@@ -132,7 +132,7 @@ def alerts_history(request: Request, db: Session = Depends(get_db), user: User |
 
 
 @router.get("/places/{pid}", include_in_schema=False)
-def place_redirect(pid: str, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def place_redirect(pid: str, db: Session = Depends(get_db)):
     p = db.get(Place, pid)
     if p is None:
         raise HTTPException(404)

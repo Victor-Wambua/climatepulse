@@ -94,7 +94,7 @@ def compute_comparison(s: Session, *, dataset: str, version: str, place_id: str,
     dekads = list(range(d0, d1 + 1))
     last_obs = max(by_year[year])
     cutoff = min(through_dekad or last_obs, last_obs)
-    series: list[float | None] = [round(by_year[year].get(d), 1) if (d in by_year[year] and d <= cutoff) else None for d in dekads]
+    series: list[float | None] = [round(by_year[year][d], 1) if (d in by_year[year] and d <= cutoff) else None for d in dekads]
     notes: list[str] = []
     if compare == "average":
         base_years = sorted(y for y in by_year if y != year and len(by_year[y]) == len(dekads))
@@ -131,10 +131,9 @@ def compute_comparison(s: Session, *, dataset: str, version: str, place_id: str,
                         "dekad_pct": round(100 * obs / base) if (obs is not None and base) else None})
     res = HistoryResult(params, dataset, version, dekads, series, baseline, p10, p90, total, base_total, pct, verdict_for(pct), impacts,
                         inputs_hash, checksum, len(base_years), notes + [f"Baseline: {base_label}."])
-    if record and now is not None:
-        if not s.scalar(select(HistoryComputation.id).where(HistoryComputation.result_checksum == checksum)):
-            s.add(HistoryComputation(created_at=now, method_version=METHOD_VERSION, params=params, inputs_hash=inputs_hash, result_checksum=checksum))
-            s.flush()
+    if record and now is not None and not s.scalar(select(HistoryComputation.id).where(HistoryComputation.result_checksum == checksum)):
+        s.add(HistoryComputation(created_at=now, method_version=METHOD_VERSION, params=params, inputs_hash=inputs_hash, result_checksum=checksum))
+        s.flush()
     return res
 
 

@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from ..alerts import manual_retry, queue_test_message
 from ..audit import audit
 from ..crypto import hash_token
 from ..delivery_runner import dispatch_alert_now, providers
@@ -21,7 +22,6 @@ from ..history import HistoryError, compute_comparison
 from ..models import Alert, ApiKey, Delivery, Place, Risk, Source, Subscription
 from ..stale import source_health
 from ..subs import SubInput, create_subscription
-from ..alerts import manual_retry, queue_test_message
 from . import views
 from .deps import client_ip, get_db, rate_limit, state
 
@@ -105,7 +105,7 @@ class AlertOut(BaseModel):
     created_at: str
 
 
-def risk_out(r: Risk, now) -> RiskOut:  # type: ignore[no-untyped-def]
+def risk_out(r: Risk, now) -> RiskOut:
     voice = r.voice
     from ..domain import LEVEL_NAME
 
@@ -119,7 +119,7 @@ def risk_out(r: Risk, now) -> RiskOut:  # type: ignore[no-untyped-def]
     )
 
 
-def api_key(scope: str):  # type: ignore[no-untyped-def]
+def api_key(scope: str):
     def dep(request: Request, db: Session = Depends(get_db), authorization: Annotated[str | None, Header()] = None,
             x_api_key: Annotated[str | None, Header()] = None) -> ApiKey:
         raw = x_api_key or (authorization[7:] if authorization and authorization.lower().startswith("bearer ") else None)
@@ -140,7 +140,7 @@ def api_key(scope: str):  # type: ignore[no-untyped-def]
 
 
 @router.get("/places", response_model=list[PlaceOut], summary="Search counties and subcounties")
-def places(request: Request, q: str = "", db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def places(request: Request, q: str = "", db: Session = Depends(get_db)):
     rate_limit(request, "api-public", 120, 60)
     stmt = select(Place).order_by(Place.kind, Place.name).limit(8)
     if q.strip():
@@ -150,7 +150,7 @@ def places(request: Request, q: str = "", db: Session = Depends(get_db)):  # typ
 
 
 @router.get("/places/{place_id}/risks", response_model=list[RiskOut], summary="Active risks for a place, with provenance")
-def place_risks(place_id: str, request: Request, window: str = "72", layer: str = "all", db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def place_risks(place_id: str, request: Request, window: str = "72", layer: str = "all", db: Session = Depends(get_db)):
     rate_limit(request, "api-public", 120, 60)
     p = db.get(Place, place_id)
     if p is None:
@@ -162,13 +162,13 @@ def place_risks(place_id: str, request: Request, window: str = "72", layer: str 
 
 
 @router.get("/places/{place_id}/conditions", summary="Latest forecast snapshot with source, run time and staleness")
-def conditions(place_id: str, request: Request, db: Session = Depends(get_db)) -> dict:  # type: ignore[type-arg]
+def conditions(place_id: str, request: Request, db: Session = Depends(get_db)) -> dict:
     rate_limit(request, "api-public", 120, 60)
     p = db.get(Place, place_id)
     if p is None:
         raise HTTPException(404, "Unknown place.")
     now = state(request).clock.now()
-    snap, health = views.conditions_for(db, db.get(Place, p.parent_id or p.id), now)  # type: ignore[arg-type]
+    snap, health = views.conditions_for(db, db.get(Place, p.parent_id or p.id) or p, now)
     if snap is None or health is None:
         return {"available": False, "reason": "No forecast retrieved for this place."}
     return {"available": True, "class": "forecast_guidance", "source": snap.source.name, "attribution": snap.source.attribution, "data_class": snap.source.data_class,
@@ -176,7 +176,7 @@ def conditions(place_id: str, request: Request, db: Session = Depends(get_db)) -
 
 
 @router.get("/sources", summary="Source catalogue with licence/terms status and health")
-def sources(request: Request, db: Session = Depends(get_db)) -> list[dict]:  # type: ignore[type-arg]
+def sources(request: Request, db: Session = Depends(get_db)) -> list[dict]:
     rate_limit(request, "api-public", 120, 60)
     now = state(request).clock.now()
     return [{"id": s.id, "name": s.name, "class": s.source_class.value, "enabled": s.enabled, "terms_status": s.terms_status.value, "terms_note": s.terms_note,
@@ -185,7 +185,7 @@ def sources(request: Request, db: Session = Depends(get_db)) -> list[dict]:  # t
 
 
 @router.get("/history", summary="Reproducible rainfall comparison (returns checksum)")
-def history(request: Request, place: str, season: str = "OND", year: int = 2026, compare: str = "average", db: Session = Depends(get_db)) -> dict:  # type: ignore[type-arg]
+def history(request: Request, place: str, season: str = "OND", year: int = 2026, compare: str = "average", db: Session = Depends(get_db)) -> dict:
     rate_limit(request, "api-public", 60, 60)
     try:
         r = compute_comparison(db, dataset="SYNTHETIC-CHIRPS-STYLE", version="synthetic-v1", place_id=place, season=season, year=year,
@@ -201,7 +201,7 @@ def _sub_out(s: Subscription) -> SubscriptionOut:
 
 
 @router.post("/subscriptions", response_model=SubscriptionOut, status_code=201, summary="Create a location subscription (scope notifications:write)")
-def create_sub(body: SubscriptionIn, request: Request, key: ApiKey = Depends(api_key("notifications:write")), db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def create_sub(body: SubscriptionIn, request: Request, key: ApiKey = Depends(api_key("notifications:write")), db: Session = Depends(get_db)):
     st = state(request)
     rate_limit(request, "api-write", 60, 60, ident=str(key.id))
     inp = SubInput(place_id=body.place_id, hazards=body.hazards, min_level=body.min_level, channels=body.channels, email=body.email, phone=body.phone,
@@ -216,7 +216,7 @@ def create_sub(body: SubscriptionIn, request: Request, key: ApiKey = Depends(api
 
 
 @router.get("/subscriptions/{sid}", response_model=SubscriptionOut, summary="Get a subscription")
-def get_sub(sid: int, key: ApiKey = Depends(api_key("notifications:write")), db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def get_sub(sid: int, key: ApiKey = Depends(api_key("notifications:write")), db: Session = Depends(get_db)):
     s = db.get(Subscription, sid)
     if s is None:
         raise HTTPException(404)
@@ -235,7 +235,7 @@ def delete_sub(sid: int, request: Request, key: ApiKey = Depends(api_key("notifi
 
 
 @router.get("/alerts", response_model=list[AlertOut], summary="Alert history (scope alerts:read)")
-def list_alerts(place_id: str | None = None, limit: int = 50, key: ApiKey = Depends(api_key("alerts:read")), db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def list_alerts(place_id: str | None = None, limit: int = 50, key: ApiKey = Depends(api_key("alerts:read")), db: Session = Depends(get_db)):
     q = select(Alert).order_by(Alert.created_at.desc()).limit(min(max(limit, 1), 200))
     if place_id:
         q = q.where(Alert.place_id == place_id)
@@ -244,7 +244,7 @@ def list_alerts(place_id: str | None = None, limit: int = 50, key: ApiKey = Depe
 
 
 @router.get("/alerts/{aid}/deliveries", response_model=list[DeliveryOut], summary="Delivery status per channel (no recipient data)")
-def alert_deliveries(aid: int, key: ApiKey = Depends(api_key("alerts:read")), db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def alert_deliveries(aid: int, key: ApiKey = Depends(api_key("alerts:read")), db: Session = Depends(get_db)):
     a = db.get(Alert, aid)
     if a is None:
         raise HTTPException(404)

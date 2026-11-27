@@ -42,11 +42,10 @@ def sanitize_image(data: bytes, max_bytes: int) -> bytes:
         with Image.open(io.BytesIO(data)) as im:
             if im.width * im.height > MAX_PIXELS:
                 raise UploadError("Image dimensions are too large.")
-            im = ImageOps.exif_transpose(im)  # apply orientation BEFORE dropping metadata
-            im = im.convert("RGB")
-            im.thumbnail((MAX_SIDE, MAX_SIDE))
-            clean = Image.new("RGB", im.size)
-            clean.paste(im)
+            rgb = (ImageOps.exif_transpose(im) or im).convert("RGB")  # apply orientation BEFORE dropping metadata
+            rgb.thumbnail((MAX_SIDE, MAX_SIDE))
+            clean = Image.new("RGB", rgb.size)
+            clean.paste(rgb)
             out = io.BytesIO()
             clean.save(out, format="JPEG", quality=82, optimize=True)  # no exif= argument: metadata not carried over
             return out.getvalue()

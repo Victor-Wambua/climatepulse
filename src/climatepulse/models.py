@@ -50,14 +50,14 @@ class EncryptedString(TypeDecorator):
     impl = Text
     cache_ok = True
 
-    def process_bind_param(self, value: str | None, dialect):  # type: ignore[no-untyped-def]
+    def process_bind_param(self, value: str | None, dialect):
         if value is None:
             return None
         if _cipher is None:
             raise RuntimeError("field cipher not configured")
         return _cipher.encrypt(value)
 
-    def process_result_value(self, value: str | None, dialect):  # type: ignore[no-untyped-def]
+    def process_result_value(self, value: str | None, dialect):
         if value is None:
             return None
         if _cipher is None:
@@ -189,7 +189,7 @@ class Risk(Base):
 
 
 @event.listens_for(Risk, "before_insert")
-def _risk_guard(mapper, connection, target: Risk) -> None:  # type: ignore[no-untyped-def]
+def _risk_guard(mapper, connection, target: Risk) -> None:
     """Data-model enforcement: only an accepted CAP message from an official-class source may create an official risk."""
     if target.source_class is SourceClass.OFFICIAL_WARNING:
         row = connection.execute(
@@ -324,7 +324,7 @@ class Alert(Base):
 
 
 @event.listens_for(Alert, "before_insert")
-def _alert_guard(mapper, connection, target: Alert) -> None:  # type: ignore[no-untyped-def]
+def _alert_guard(mapper, connection, target: Alert) -> None:
     """A non-official risk can never produce an alert labelled official; official alerts need an official accepted risk."""
     if target.risk_id is None:
         if target.alert_class is AlertClass.OFFICIAL:

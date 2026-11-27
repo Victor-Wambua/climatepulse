@@ -37,7 +37,8 @@ def resolve_place(db: Session, county: str | None, sub: str | None) -> tuple[Pla
     if c is None or c.kind != "county":
         c = db.get(Place, "nairobi") or db.scalars(select(Place).where(Place.kind == "county")).first()
         sub = None
-    assert c is not None
+    if c is None:
+        raise RuntimeError("c missing")
     sp = None
     if sub:
         sp = db.get(Place, sub) or db.get(Place, f"{c.id}:{sub}")

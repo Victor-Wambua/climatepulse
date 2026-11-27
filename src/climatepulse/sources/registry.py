@@ -56,7 +56,7 @@ DEFAULT_SOURCES: list[dict[str, Any]] = [
 ]
 
 
-def seed_sources(s: Session, *, now=None) -> int:  # type: ignore[no-untyped-def]
+def seed_sources(s: Session, *, now=None) -> int:
     n = 0
     for d in DEFAULT_SOURCES:
         if s.get(Source, d["id"]) is None:

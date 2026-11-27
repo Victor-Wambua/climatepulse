@@ -25,12 +25,12 @@ def _safe_next(n: str | None) -> str:
 
 
 @router.get("/register", include_in_schema=False)
-def register_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def register_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     return render(request, "register.html", dict(errors={}, values={}), db=db, user=user)
 
 
 @router.post("/register", include_in_schema=False)
-async def register(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+async def register(request: Request, db: Session = Depends(get_db)):
     st = state(request)
     form = await read_form(request)
     rate_limit(request, "register", 5, 3600)
@@ -57,12 +57,12 @@ async def register(request: Request, db: Session = Depends(get_db)):  # type: ig
 
 
 @router.get("/login", include_in_schema=False)
-def login_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def login_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     return render(request, "login.html", dict(errors={}, next=_safe_next(request.query_params.get("next")), email=""), db=db, user=user)
 
 
 @router.post("/login", include_in_schema=False)
-async def login(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+async def login(request: Request, db: Session = Depends(get_db)):
     st = state(request)
     form = await read_form(request)
     email, pw = str(form.get("email", "")).strip().lower(), str(form.get("password", ""))
@@ -110,7 +110,7 @@ def _half_user(request: Request, db: Session) -> User:
 
 
 @router.get("/login/mfa", include_in_schema=False)
-def mfa_form(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def mfa_form(request: Request, db: Session = Depends(get_db)):
     user = _half_user(request, db)
     secret = None
     if not user.totp_enabled:
@@ -120,7 +120,7 @@ def mfa_form(request: Request, db: Session = Depends(get_db)):  # type: ignore[n
 
 
 @router.post("/login/mfa", include_in_schema=False)
-async def mfa_submit(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+async def mfa_submit(request: Request, db: Session = Depends(get_db)):
     st = state(request)
     form = await read_form(request)
     user = _half_user(request, db)
@@ -147,7 +147,7 @@ async def mfa_submit(request: Request, db: Session = Depends(get_db)):  # type: 
 
 
 @router.post("/logout", include_in_schema=False)
-async def logout(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+async def logout(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     await read_form(request)
     if user:
         audit(db, state(request).clock, user.email, "logout", f"user:{user.id}", "", client_ip(request))
@@ -156,7 +156,7 @@ async def logout(request: Request, db: Session = Depends(get_db), user: User | N
 
 
 @router.get("/account", include_in_schema=False)
-def account(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def account(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     if user is None:
         raise HTTPException(303, headers={"Location": "/login?next=/account"})
     subs = list(db.scalars(select(Subscription).where(Subscription.user_id == user.id, Subscription.active.is_(True))))

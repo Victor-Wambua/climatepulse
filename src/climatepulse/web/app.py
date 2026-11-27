@@ -47,7 +47,7 @@ def create_app(settings: Settings | None = None, clock: Clock | None = None, ses
                        session_cookie="cp_session")
 
     @app.middleware("http")
-    async def security_headers(request: Request, call_next: Callable):  # type: ignore[no-untyped-def,type-arg]
+    async def security_headers(request: Request, call_next: Callable):
         resp: Response = await call_next(request)
         resp.headers.setdefault("Content-Security-Policy", CSP)
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -105,7 +105,7 @@ def create_app(settings: Settings | None = None, clock: Clock | None = None, ses
             return {"now": c.now().isoformat()}
 
     @app.exception_handler(StarletteHTTPException)
-    async def http_exc(request: Request, exc: StarletteHTTPException):  # type: ignore[no-untyped-def]
+    async def http_exc(request: Request, exc: StarletteHTTPException):
         if exc.status_code in (301, 302, 303, 307, 308):
             return Response(status_code=exc.status_code, headers=exc.headers)
         wants_json = request.url.path.startswith("/api") or "application/json" in request.headers.get("accept", "")

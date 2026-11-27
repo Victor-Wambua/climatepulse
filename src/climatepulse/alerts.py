@@ -136,7 +136,7 @@ def generate_official_alerts(s: Session, clock: Clock) -> GenerationReport:
             continue
         subject, body = render_alert_text(risk, AlertClass.OFFICIAL)
         alert = Alert(alert_class=AlertClass.OFFICIAL, risk_id=risk.id, subject=subject, body=body,
-                      place_id=(risk.place_ids or [None])[0], hazard=risk.hazard.value, level=risk.level, created_at=now)
+                      place_id=(risk.place_ids or [""])[0] or None, hazard=risk.hazard.value, level=risk.level, created_at=now)
         s.add(alert)
         s.flush()
         for sub in matching_subscriptions(s, risk):
@@ -167,7 +167,7 @@ def generate_guidance_digest(s: Session, clock: Clock) -> list[Alert]:
             continue
         subject, body = render_alert_text(risk, AlertClass.GUIDANCE_NOTICE)
         alert = Alert(alert_class=AlertClass.GUIDANCE_NOTICE, risk_id=risk.id, subject=subject, body=body,
-                      place_id=(risk.place_ids or [None])[0], hazard=risk.hazard.value, level=risk.level, created_at=now)
+                      place_id=(risk.place_ids or [""])[0] or None, hazard=risk.hazard.value, level=risk.level, created_at=now)
         s.add(alert)
         s.flush()
         for sub in subs:

@@ -22,7 +22,7 @@ from .domain import Role
 from .models import Place, Source, User, set_cipher
 
 
-def _ctx():  # type: ignore[no-untyped-def]
+def _ctx():
     s = get_settings()
     set_cipher(FieldCipher(derive_field_key(s.secret_key, s.field_key)))
     eng = make_engine(s.database_url)

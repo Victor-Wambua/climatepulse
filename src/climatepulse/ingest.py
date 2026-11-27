@@ -6,7 +6,7 @@ Official warnings come ONLY through this function. Eight checks run; any failure
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import timedelta
 from typing import Any
 
 from sqlalchemy import select
@@ -164,7 +164,8 @@ def ingest_cap(
         if cap.msg_type == "Cancel":
             _apply_cancel(s, source, cap)
         else:
-            assert haz is not None
+            if haz is None:
+                raise RuntimeError("haz missing")
             risk = _build_risk(s, source, msg, cap, info, haz, geometry, places, notes)
             _supersede(s, source, cap, risk)
         source.last_success_at = now
@@ -172,7 +173,7 @@ def ingest_cap(
     return IngestResult(msg, risk, accepted, reasons)
 
 
-def _build_risk(s, source, msg, cap, info, haz, geometry, places, notes) -> Risk:  # type: ignore[no-untyped-def]
+def _build_risk(s, source, msg, cap, info, haz, geometry, places, notes) -> Risk:
     start, end = effective_window(cap, info)
     published = info.effective or cap.sent
     area_names = "; ".join(geometry.get("area_desc", []))

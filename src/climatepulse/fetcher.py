@@ -94,7 +94,7 @@ def _get(source: Source, url: str, http: HttpClient, clock: Clock, s: Session, *
 
 
 def fetch_cap(s: Session, source: Source, clock: Clock, settings: Settings, http: HttpClient | None = None, *, ack_terms: bool = False,
-              sleep=time.sleep) -> list[IngestResult]:  # type: ignore[no-untyped-def]
+              sleep=time.sleep) -> list[IngestResult]:
     check_guards(source, settings, clock, ack_terms=ack_terms)
     http = http or HttpClient()
     resp = _get(source, source.url, http, clock, s, conditional=True)

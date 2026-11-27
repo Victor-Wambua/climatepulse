@@ -12,10 +12,18 @@ from sqlalchemy.orm import Session
 
 from ..audit import audit
 from ..content import precautions_for
-from ..domain import Hazard, Role, SourceClass, Voice
+from ..domain import Hazard, Role, Voice
 from ..history import HistoryError, compute_comparison, to_csv
-from ..models import EmergencyContact, GuidanceItem, HistoricalRainfall, Observation, Place, Risk, Source, User
-from ..stale import source_health
+from ..models import (
+    EmergencyContact,
+    GuidanceItem,
+    HistoricalRainfall,
+    Observation,
+    Place,
+    Risk,
+    Source,
+    User,
+)
 from ..uploads import UploadError, store_photo
 from . import views
 from .deps import client_ip, current_user, get_db, rate_limit, read_form, state
@@ -58,7 +66,7 @@ def home() -> RedirectResponse:
 
 
 @router.get("/map", include_in_schema=False)
-def map_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def map_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     st = state(request)
     now = st.clock.now()
     county, sub = _place(request, db)
@@ -96,7 +104,7 @@ def map_page(request: Request, db: Session = Depends(get_db), user: User | None 
 
 
 @router.get("/sector/{sector}", include_in_schema=False)
-def sector_page(sector: str, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def sector_page(sector: str, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     if sector not in dict(SECTORS):
         raise HTTPException(404)
     now = state(request).clock.now()
@@ -127,7 +135,7 @@ def sector_page(sector: str, request: Request, db: Session = Depends(get_db), us
 
 
 @router.get("/history", include_in_schema=False)
-def history_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def history_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     st = state(request)
     q = request.query_params
     place_id = q.get("place") or request.cookies.get("cp_county") or "kisumu"
@@ -148,7 +156,7 @@ def history_page(request: Request, db: Session = Depends(get_db), user: User | N
 
 
 @router.get("/history.csv", include_in_schema=False)
-def history_csv(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def history_csv(request: Request, db: Session = Depends(get_db)):
     q = request.query_params
     compare = q.get("compare", "average")
     try:
@@ -161,7 +169,7 @@ def history_csv(request: Request, db: Session = Depends(get_db)):  # type: ignor
 
 
 @router.get("/prepare", include_in_schema=False)
-def prepare_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def prepare_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     items = list(db.scalars(select(GuidanceItem).order_by(GuidanceItem.hazard, GuidanceItem.sector, GuidanceItem.id)))
     contacts = list(db.scalars(select(EmergencyContact).order_by(EmergencyContact.scope, EmergencyContact.id)))
@@ -172,14 +180,14 @@ def prepare_page(request: Request, db: Session = Depends(get_db), user: User | N
 
 
 @router.get("/sources", include_in_schema=False)
-def sources_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def sources_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     now = state(request).clock.now()
     county, sub = _place(request, db)
     return render(request, "sources.html", dict(sources=views.source_rows(db, now), class_label=views.class_label), db=db, user=user, active="sources", county=county, sub=sub)
 
 
 @router.get("/community", include_in_schema=False)
-def community_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def community_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     scope = request.query_params.get("all") == "1"
     q = select(Observation).where(Observation.status != "rejected").order_by(Observation.created_at.desc()).limit(40)
@@ -189,14 +197,14 @@ def community_page(request: Request, db: Session = Depends(get_db), user: User |
 
 
 @router.get("/community/new", include_in_schema=False)
-def community_new_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def community_new_form(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     return render(request, "community_new.html", dict(kinds=OBS_KINDS, errors={}, values={}, max_mb=state(request).settings.max_upload_bytes // (1024 * 1024)),
                   db=db, user=user, active="community", county=county, sub=sub)
 
 
 @router.post("/community/new", include_in_schema=False)
-async def community_new_submit(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+async def community_new_submit(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     st = state(request)
     form = await read_form(request)
     rate_limit(request, "observation", 6, 3600)
@@ -215,7 +223,7 @@ async def community_new_submit(request: Request, db: Session = Depends(get_db), 
     photo = form.get("photo")
     photo_name = None
     data = b""
-    if photo is not None and getattr(photo, "filename", ""):
+    if photo is not None and getattr(photo, "filename", None):
         if user is None:
             errors["photo"] = "Sign in to attach a photo."
         else:
@@ -232,7 +240,8 @@ async def community_new_submit(request: Request, db: Session = Depends(get_db), 
                       db=db, user=user, active="community", county=county, sub=sub, status=422)
     if data:
         photo_name = store_photo(st.settings.upload_dir, data, st.settings.max_upload_bytes)
-    assert place is not None
+    if place is None:
+        raise RuntimeError("place missing")
     ob = Observation(place_id=place.id, kind=kind, text=text, photo_path=photo_name, status="unverified", reporter_id=user.id if user else None,
                      created_at=st.clock.now())
     db.add(ob)
@@ -243,7 +252,7 @@ async def community_new_submit(request: Request, db: Session = Depends(get_db), 
 
 
 @router.get("/media/obs/{oid}", include_in_schema=False)
-def observation_photo(oid: int, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def observation_photo(oid: int, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     ob = db.get(Observation, oid)
     if ob is None or not ob.photo_path:
         raise HTTPException(404)
@@ -257,13 +266,13 @@ def observation_photo(oid: int, request: Request, db: Session = Depends(get_db),
 
 
 @router.get("/start", include_in_schema=False)
-def start_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def start_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     return render(request, "start.html", dict(sectors=SECTORS), db=db, user=user, active="", county=county, sub=sub)
 
 
 @router.post("/start", include_in_schema=False)
-async def start_submit(request: Request, db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+async def start_submit(request: Request, db: Session = Depends(get_db)):
     form = await read_form(request)
     county, sub = views.resolve_place(db, str(form.get("county", "")) or None, str(form.get("sub", "")) or None)
     sector = str(form.get("sector", "community"))
@@ -273,24 +282,24 @@ async def start_submit(request: Request, db: Session = Depends(get_db)):  # type
 
 
 @router.get("/more", include_in_schema=False)
-def more_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def more_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     return render(request, "more.html", {}, db=db, user=user, active="more", county=county, sub=sub)
 
 
 @router.get("/settings", include_in_schema=False)
-def settings_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def settings_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     county, sub = _place(request, db)
     return render(request, "settings.html", {}, db=db, user=user, active="more", county=county, sub=sub)
 
 
 @router.get("/offline", include_in_schema=False)
-def offline_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def offline_page(request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     return render(request, "offline.html", {}, db=db, user=user, active="")
 
 
 @router.get("/cap/{rid}", include_in_schema=False)
-def original_cap(rid: int, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):  # type: ignore[no-untyped-def]
+def original_cap(rid: int, request: Request, db: Session = Depends(get_db), user: User | None = Depends(current_user)):
     risk = db.get(Risk, rid)
     if risk is None or risk.message is None or risk.message.result != "accepted":
         raise HTTPException(404)
@@ -299,7 +308,7 @@ def original_cap(rid: int, request: Request, db: Session = Depends(get_db), user
 
 
 @router.get("/search", include_in_schema=False)
-def search(request: Request, q: str = "", db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
+def search(request: Request, q: str = "", db: Session = Depends(get_db)):
     like = f"%{q.strip().lower()[:40]}%"
     hit = db.scalars(select(Place).where(Place.name.ilike(like)).order_by(Place.kind, Place.name)).first() if q.strip() else None
     if hit is None:

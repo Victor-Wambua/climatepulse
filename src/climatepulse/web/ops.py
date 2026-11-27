@@ -18,7 +18,17 @@ from ..crypto import hash_token, token_urlsafe
 from ..delivery_runner import providers
 from ..domain import DeliveryStatus, Role, SourceClass, TermsStatus
 from ..ingest import ingest_cap
-from ..models import ApiKey, Delivery, EmergencyContact, GuidanceItem, IngestedMessage, Observation, Organization, Source, User
+from ..models import (
+    ApiKey,
+    Delivery,
+    EmergencyContact,
+    GuidanceItem,
+    IngestedMessage,
+    Observation,
+    Organization,
+    Source,
+    User,
+)
 from ..seed import CAP_FIXTURES, cap_fixture_text
 from ..stale import source_health
 from .deps import client_ip, get_db, read_form, require_admin, require_staff, state
@@ -44,12 +54,12 @@ def _tabs(user: User) -> list[tuple[str, str]]:
     return t
 
 
-def _r(request: Request, db: Session, user: User, name: str, ctx: dict, active: str, status: int = 200):  # type: ignore[no-untyped-def,type-arg]
+def _r(request: Request, db: Session, user: User, name: str, ctx: dict, active: str, status: int = 200):
     return render(request, name, {**ctx, "tabs": _tabs(user), "optab": active}, db=db, user=user, active="ops", status=status)
 
 
 @router.get("", include_in_schema=False)
-def dashboard(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def dashboard(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     now = state(request).clock.now()
     day = now - timedelta(hours=24)
     kp = {
@@ -66,13 +76,13 @@ def dashboard(request: Request, db: Session = Depends(get_db), user: User = Depe
 
 
 @router.get("/ingest", include_in_schema=False)
-def ingest_form(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def ingest_form(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     cap_sources = list(db.scalars(select(Source).where(Source.adapter == "cap")))
     return _r(request, db, user, "ops_ingest.html", dict(cap_sources=cap_sources, fixtures=FIXTURES, result=None, engine_result=None), "/ops/ingest")
 
 
 @router.post("/ingest", include_in_schema=False)
-async def ingest_submit(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+async def ingest_submit(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     st = state(request)
     form = await read_form(request)
     src = db.get(Source, str(form.get("source", "")))
@@ -81,7 +91,7 @@ async def ingest_submit(request: Request, db: Session = Depends(get_db), user: U
     fixture = str(form.get("fixture", ""))
     xml = str(form.get("xml", "")).strip()
     upload = form.get("xml_file")
-    if upload is not None and getattr(upload, "filename", ""):
+    if upload is not None and getattr(upload, "filename", None):
         xml = (await upload.read(st.settings.max_cap_bytes + 1)).decode("utf-8", errors="replace")
     if fixture:
         if fixture not in FIXTURES or not src.is_synthetic:
@@ -102,19 +112,19 @@ async def ingest_submit(request: Request, db: Session = Depends(get_db), user: U
 
 
 @router.get("/pipeline", include_in_schema=False)
-def pipeline(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def pipeline(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     msgs = list(db.scalars(select(IngestedMessage).order_by(IngestedMessage.id.desc()).limit(40)))
     return _r(request, db, user, "ops_pipeline.html", dict(msgs=msgs), "/ops/pipeline")
 
 
 @router.get("/deliveries", include_in_schema=False)
-def deliveries(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def deliveries(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     rows = list(db.scalars(select(Delivery).order_by(Delivery.id.desc()).limit(80)))
     return _r(request, db, user, "ops_deliveries.html", dict(rows=rows), "/ops/deliveries")
 
 
 @router.post("/deliveries/{did}/retry", include_in_schema=False)
-async def retry(did: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+async def retry(did: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     st = state(request)
     await read_form(request)
     d = db.get(Delivery, did)
@@ -128,14 +138,14 @@ async def retry(did: int, request: Request, db: Session = Depends(get_db), user:
 
 
 @router.get("/moderation", include_in_schema=False)
-def moderation(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def moderation(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     q = select(Observation).where(Observation.status == "unverified").order_by(Observation.created_at)
     rows = [o for o in db.scalars(q) if _can_moderate(user, o)]
     return _r(request, db, user, "ops_moderation.html", dict(rows=rows), "/ops/moderation")
 
 
 @router.post("/moderation/{oid}", include_in_schema=False)
-async def moderate(oid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+async def moderate(oid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     st = state(request)
     form = await read_form(request)
     ob = db.get(Observation, oid)
@@ -156,7 +166,7 @@ async def moderate(oid: int, request: Request, db: Session = Depends(get_db), us
 
 
 @router.get("/audit", include_in_schema=False)
-def audit_page(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def audit_page(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     from ..models import AuditLog
 
     rows = list(db.scalars(select(AuditLog).order_by(AuditLog.id.desc()).limit(100)))
@@ -164,7 +174,7 @@ def audit_page(request: Request, db: Session = Depends(get_db), user: User = Dep
 
 
 @router.get("/keys", include_in_schema=False)
-def keys(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+def keys(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     q = select(ApiKey).order_by(ApiKey.id.desc())
     if user.role is not Role.ADMIN:
         q = q.where(ApiKey.org_id == user.org_id)
@@ -172,7 +182,7 @@ def keys(request: Request, db: Session = Depends(get_db), user: User = Depends(r
 
 
 @router.post("/keys", include_in_schema=False)
-async def keys_create(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):  # type: ignore[no-untyped-def]
+async def keys_create(request: Request, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     st = state(request)
     form = await read_form(request)
     action = str(form.get("action", "create"))
@@ -198,14 +208,14 @@ async def keys_create(request: Request, db: Session = Depends(get_db), user: Use
 
 
 @router.get("/sources", include_in_schema=False)
-def sources_admin(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+def sources_admin(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     now = state(request).clock.now()
     rows = [(s, source_health(s, now)) for s in db.scalars(select(Source).order_by(Source.id))]
     return _r(request, db, user, "ops_sources.html", dict(rows=rows, terms=[t.value for t in TermsStatus]), "/ops/sources")
 
 
 @router.post("/sources/{sid}", include_in_schema=False)
-async def sources_update(sid: str, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+async def sources_update(sid: str, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     st = state(request)
     form = await read_form(request)
     s = db.get(Source, sid)
@@ -235,13 +245,13 @@ async def sources_update(sid: str, request: Request, db: Session = Depends(get_d
 
 
 @router.get("/content", include_in_schema=False)
-def content_review(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+def content_review(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     return _r(request, db, user, "ops_content.html", dict(items=list(db.scalars(select(GuidanceItem).order_by(GuidanceItem.id))),
                                                          contacts=list(db.scalars(select(EmergencyContact).order_by(EmergencyContact.id)))), "/ops/content")
 
 
 @router.post("/content/guidance/{gid}", include_in_schema=False)
-async def approve_guidance(gid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+async def approve_guidance(gid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     st = state(request)
     form = await read_form(request)
     g = db.get(GuidanceItem, gid)
@@ -260,7 +270,7 @@ async def approve_guidance(gid: int, request: Request, db: Session = Depends(get
 
 
 @router.post("/content/contact/{cid}", include_in_schema=False)
-async def verify_contact(cid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+async def verify_contact(cid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     st = state(request)
     form = await read_form(request)
     c = db.get(EmergencyContact, cid)
@@ -276,13 +286,13 @@ async def verify_contact(cid: int, request: Request, db: Session = Depends(get_d
 
 
 @router.get("/users", include_in_schema=False)
-def users(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+def users(request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     return _r(request, db, user, "ops_users.html", dict(rows=list(db.scalars(select(User).order_by(User.id))), orgs=list(db.scalars(select(Organization))),
                                                        roles=[r.value for r in Role]), "/ops/users")
 
 
 @router.post("/users/{uid}", include_in_schema=False)
-async def users_update(uid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):  # type: ignore[no-untyped-def]
+async def users_update(uid: int, request: Request, db: Session = Depends(get_db), user: User = Depends(require_admin)):
     st = state(request)
     form = await read_form(request)
     u = db.get(User, uid)
