@@ -1,0 +1,5 @@
+<div class="tabs" role="navigation" aria-label="Alerts">
+ <a href="/alerts?county={{ county.id }}" {{ 'aria-current=page' if tab=='subs' }}>Subscriptions</a>
+ <a href="/alerts/history?county={{ county.id }}" {{ 'aria-current=page' if tab=='history' }}>Alert history</a>
+ <a href="/alerts/new?county={{ county.id }}" {{ 'aria-current=page' if tab=='new' }}>New subscription</a>
+</div>

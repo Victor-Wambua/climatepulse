@@ -1,0 +1,95 @@
+{% macro ico(name) -%}<svg class="ic" aria-hidden="true"><use href="#{{ name }}"/></svg>{%- endmacro %}
+
+{% macro lv(level, hollow=False, big=False) -%}
+<svg class="lv lv-{{ level }}{{ ' big' if big }}{{ ' hollow' if hollow }}" aria-hidden="true"><use href="#i-l{{ level }}"/></svg>
+{%- endmacro %}
+
+{% macro lvbadge(level, hollow=False) -%}
+<span class="lvbadge lvb-{{ level }}{{ ' hollow' if hollow }}">{{ lv(level) }}{{ 'Indicative L' if hollow else 'L' }}{{ level }} {{ LEVEL_NAME[level] }}</span>
+{%- endmacro %}
+
+{% macro syn_chip(flag) -%}{% if flag %}<span class="chip syn">Synthetic example</span>{% endif %}{%- endmacro %}
+
+{% macro stale_bar(c, now) -%}
+{% if c.stale %}
+<div class="stalebar" role="note">{{ ico('i-clock') }}<div><strong>Data may be out of date.</strong>
+ {% if c.health.state == 'failing' %}The last attempt to refresh this source failed. {% endif %}
+ Last successful check: {{ c.risk.source.last_success_at|eat if c.risk.source.last_success_at else 'never' }}. Expected: {{ c.risk.source.cadence }}.
+ Shown as <em>last known</em>; check the issuer directly.</div></div>
+{% endif %}
+{%- endmacro %}
+
+{% macro risk_card(c, sector=None) %}
+{% set r = c.risk %}{% set off = c.voice.value == 'official' %}
+<article class="card {{ 'official' if off else 'guide' }}{{ ' is-stale' if c.stale }}" aria-labelledby="t-{{ r.id }}" data-risk="{{ r.id }}" data-voice="{{ c.voice.value }}">
+ <div class="band">
+  {% if off %}{{ ico('i-seal') }}<span>Official warning</span><span style="font-weight:600;text-transform:none;letter-spacing:0">· {{ r.issuer }}</span>
+  {% else %}{{ ico('i-model') }}<span>Forecast guidance &mdash; not an official warning</span>{% endif %}
+  {{ syn_chip(r.is_synthetic) }}
+ </div>
+ {% if off %}<div class="hatch-strip hs-{{ r.level }}" aria-hidden="true"></div>{% endif %}
+ <div class="body">
+  {{ stale_bar(c, now) }}
+  <div class="lvl">{{ lv(r.level, hollow=not off, big=True) }}<div>
+   <div class="lname">{{ 'Level' if off else 'Indicative level' }} {{ r.level }} · {{ LEVEL_NAME[r.level] }}{% if c.stale %} <span class="chip stale">{{ ico('i-clock') }} last known</span>{% endif %}</div>
+   <div class="lsub">{{ ico(HAZARD_ICON[r.hazard]) }} {{ HAZARD_LABEL[r.hazard] }} · {{ c.rel }}</div></div></div>
+  <h3 id="t-{{ r.id }}">{{ r.title }}</h3>
+  <dl class="facts">
+   <dt>Source</dt><dd>{{ r.source.name }}{% if not off %} <span class="chip guide">model / data summary</span>{% endif %}</dd>
+   <dt>Published</dt><dd>{{ r.published_at|eat }} ({{ c.published_ago }})</dd>
+   <dt>Valid</dt><dd>{{ r.valid_from|eat }} → {{ r.valid_to|eat }}</dd>
+   <dt>Coverage</dt><dd>{{ r.coverage_text }}</dd>
+   <dt>Confidence</dt><dd><strong>{{ r.certainty }}.</strong> {{ r.uncertainty }}</dd>
+   <dt>Data class</dt><dd>{{ r.data_class }}</dd>
+   <dt>Attribution</dt><dd>{{ r.source.attribution }}</dd>
+  </dl>
+  {% if r.why %}<p><strong>What this means:</strong> {{ r.why }}</p>{% endif %}
+  <div class="actions"><h4>What to do{{ ' — ' ~ sector if sector }}</h4>
+   {% set sa = c.sector_actions %}{% set aa = r.actions.get('all', []) %}
+   {% if sa or aa %}<ul>{% for a in (sa if sa else aa) %}<li>{{ a }}</li>{% endfor %}</ul>{% if sa and aa %}<details><summary>General precautions from the issuer</summary><ul>{% for a in aa %}<li>{{ a }}</li>{% endfor %}</ul></details>{% endif %}
+   {% else %}<p class="muted">No instructions were included. Follow local authority advice.</p>{% endif %}
+   {% if c.precautions %}<details><summary>Recommended precautions (ClimatePulse library)</summary><ul>
+    {% for g in c.precautions %}<li>{{ g.text }} <span class="sec-note">
+     {% if g.status == 'approved' %}Cited: {{ g.citation }}. Reviewed by {{ g.reviewer }}{{ ' on ' ~ (g.reviewed_on|eat) if g.reviewed_on }}.{% else %}<span class="chip draft">Draft: not yet reviewed</span> {{ g.citation }}{% endif %}</span></li>{% endfor %}</ul></details>{% endif %}
+  </div>
+  <div class="row">
+   {% if off and r.message_id %}<a class="btn sec sm" href="/cap/{{ r.id }}">{{ ico('i-ext') }} View original CAP message</a>{% endif %}
+   <a class="btn sec sm" href="/alerts/new?county={{ r.place_ids[0] if r.place_ids }}">{{ ico('i-bell') }} Alert me</a>
+   <button class="btn ghost sm" type="button" data-copy="{{ ('OFFICIAL WARNING' if off else 'FORECAST GUIDANCE (NOT AN OFFICIAL WARNING)') ~ ' L' ~ r.level ~ ' ' ~ LEVEL_NAME[r.level] ~ ': ' ~ r.title ~ '. Valid ' ~ (r.valid_from|eat) ~ ' to ' ~ (r.valid_to|eat) ~ '. Source: ' ~ r.source.name }}">{{ ico('i-copy') }} Copy text</button>
+  </div>
+  <p class="disc-note">{% if off %}Summary by ClimatePulse; the issuer's original message governs. Follow official instructions.{% else %}Computer model output or data summary. <strong>Not an official warning</strong>; no authority has issued it. It may be wrong. If an official warning exists it is listed under Official warnings.{% endif %}</p>
+ </div>
+</article>
+{% endmacro %}
+
+{% macro obs_card(o) %}
+<article class="card comm" aria-labelledby="o-{{ o.id }}">
+ <div class="band">{{ ico('i-comm') }}<span>Unverified community observation</span>
+  {% if o.status == 'reviewed' %}<span class="chip ok" style="margin-left:auto">Reviewed by a moderator</span>{% else %}<span class="chip comm" style="margin-left:auto">Unverified</span>{% endif %}</div>
+ <div class="body">
+  <p id="o-{{ o.id }}"><strong>{{ o.place.name }}{{ ' (subcounty)' if o.place.kind == 'subcounty' }}</strong> · {{ o.created_at|datetime_eat }} · {{ ago(o.created_at) }}</p>
+  <p>{{ o.text }}</p>
+  {% if o.photo_path and o.status == 'reviewed' %}<p><img class="cp-photo" src="/media/obs/{{ o.id }}" alt="Photo submitted with this observation (unverified)" width="320" loading="lazy"></p>{% endif %}
+  {% if o.review_note %}<p class="sec-note">Moderator note: {{ o.review_note }}</p>{% endif %}
+  <p class="disc-note"><strong>Not an official warning.</strong> Submitted by a community member; {{ 'checked by a moderator for appropriateness only' if o.status == 'reviewed' else 'not yet reviewed' }}. Never rely on it alone.</p>
+ </div>
+</article>
+{% endmacro %}
+
+{% macro field_err(errors, key) %}{% if errors.get(key) %}<div class="err on" role="alert" id="e-{{ key }}">{{ ico('i-warn') }}<span>{{ errors[key] }}</span></div>{% endif %}{% endmacro %}
+
+{% macro csrf_field(csrf) %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endmacro %}
+
+{% macro status_chip(status) %}
+{% set cls = {'sent':'info','delivered':'ok','failed':'bad','bounced':'bad','held':'stale','queued':'syn','suppressed':'stale'}[status] %}
+<span class="chip {{ cls }}">{{ {'sent':'Sent (sandbox; not confirmed)','delivered':'Delivered','failed':'Failed','bounced':'Bounced','held':'Held','queued':'Queued','suppressed':'Suppressed'}[status] }}</span>
+{% endmacro %}
+
+{% macro legend() %}
+<div class="legend" aria-label="Legend">
+ {% for n in range(0,5) %}<span>{{ lv(n) }}{{ ('L' ~ n ~ ' ') if n }}{{ LEVEL_NAME[n] }}</span>{% endfor %}
+ <span><svg class="lv lv-2 hollow" aria-hidden="true"><use href="#i-l2"/></svg>Dashed hollow = forecast guidance only</span>
+ <span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="2" width="24" height="10" fill="none" stroke="var(--official)" stroke-width="3"/></svg>Solid border = official warning area</span>
+ <span><svg width="26" height="14" aria-hidden="true"><ellipse cx="13" cy="7" rx="12" ry="5" fill="none" stroke="var(--guide)" stroke-width="2.5" stroke-dasharray="5 3"/></svg>Dashed ellipse = guidance zone</span>
+</div>
+{% endmacro %}

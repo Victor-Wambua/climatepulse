@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-RAIN-WEST-1</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Heavy rainfall</event>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>Heavy rainfall advisory: Lake Victoria basin and Western Kenya</headline>
+    <description>Synthetic text: rainfall above 50 mm in 24 hours is expected over parts of the Lake Victoria basin.</description>
+    <instruction>Avoid crossing flowing water. Move valuables above floor level. Charge phones and keep emergency contacts handy.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Kisumu, Homa Bay, Kakamega, Bungoma (synthetic polygon)</areaDesc>
+      <polygon>-0.8,34.2 -0.8,35.0 0.8,35.0 0.8,34.2 -0.8,34.2</polygon>
+    </area>
+  </info>
+</alert>

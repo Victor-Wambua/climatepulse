@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-HEAT-NORTH-1</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Extreme heat</event>
+    <urgency>Future</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>Extreme heat advisory: Turkana and Marsabit lowlands</headline>
+    <description>Synthetic text: daytime maxima above 38 C expected.</description>
+    <instruction>Drink water regularly. Avoid heavy work between 11:00 and 16:00.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Turkana and Marsabit lowlands (synthetic polygon)</areaDesc>
+      <polygon>2.0,35.2 2.0,38.4 3.5,38.4 3.5,35.2 2.0,35.2</polygon>
+    </area>
+  </info>
+</alert>

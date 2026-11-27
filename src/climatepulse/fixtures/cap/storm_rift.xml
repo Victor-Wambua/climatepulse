@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-STORM-RIFT-1</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Thunderstorm and lightning</event>
+    <urgency>Expected</urgency>
+    <severity>Minor</severity>
+    <certainty>Possible</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>Thunderstorm and lightning advisory: Rift Valley highlands</headline>
+    <description>Synthetic text: scattered afternoon thunderstorms with lightning and hail.</description>
+    <instruction>Shelter in a building or hard-topped vehicle. Avoid open fields and lone trees.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Uasin Gishu, Nakuru, Narok (synthetic polygon)</areaDesc>
+      <polygon>-1.4,35.0 -1.4,36.4 0.8,36.4 0.8,35.0 -1.4,35.0</polygon>
+    </area>
+  </info>
+</alert>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ sector|capitalize }} view{% endblock %}
+{% block content %}
+<div class="page">
+ <h1 tabindex="-1">Sector views</h1>
+ <div class="tabs" role="navigation" aria-label="Sector">{% for k,l in sectors %}<a href="/sector/{{ k }}?county={{ county.id }}{{ '&sub=' ~ sub.id if sub }}" {{ 'aria-current=page' if k==sector }}>{{ l }}</a>{% endfor %}</div>
+ <p class="muted">Showing <strong>{{ sub.name ~ ', ' if sub }}{{ county.name }} County</strong>. Change the place using the selectors at the top. Official warnings use the solid style; forecast guidance is dashed and labelled.</p>
+ {% if sector == 'farmer' %}
+  <section class="sect"><h2>{{ m.ico('i-sprout') }} Rainfall this season</h2>
+   {% if outlook %}<p class="sub">Synthetic demonstration series (not CHIRPS). <a href="/history?place={{ county.id }}">See the full comparison</a>.</p>
+    <p><strong>{{ outlook.pct_of_baseline }}% of average</strong>: {{ outlook.verdict }} so far (October to December, through dekad {{ outlook.params.through_dekad }}).</p>
+   {% else %}<p class="muted">No historical rainfall for this county in the demonstration dataset. This is a data gap, not a forecast of normal rain.</p>{% endif %}
+   <p class="banner info">{{ m.ico('i-info') }}<span>Planting and harvest guidance must come from approved sources. None has been approved yet: the precautions below are marked <strong>draft</strong>.</span></p>
+  </section>
+ {% elif sector == 'school' %}
+  <section class="sect"><h2>{{ m.ico('i-school') }} Outdoor activity today</h2>
+   <div class="banner {{ 'bad' if verdict=='Avoid' else ('info' if verdict=='Take care' else 'ok') }}" role="status"><div><h3>{{ verdict }}</h3><p style="margin:0">Decided from <strong>official warnings only</strong>. Forecast guidance and community reports never change this verdict.</p></div></div>
+   <h3>Travel and access</h3>
+   <ul>{% for c in cards if c.risk.hazard.value in ('flood','rain') %}<li>{{ c.risk.title }} ({{ m.lvbadge(c.risk.level) }})</li>{% else %}<li class="muted">No official flood or heavy-rain warnings active.</li>{% endfor %}</ul>
+   <h3>Unverified reports on access</h3>
+   <ul>{% for o in obs if o.kind in ('flooded_road','river_level') %}<li>{{ o.text }} <span class="chip comm">Unverified</span></li>{% else %}<li class="muted">None reported.</li>{% endfor %}</ul>
+  </section>
+ {% elif sector == 'business' %}
+  <section class="sect"><h2>{{ m.ico('i-brief') }} Corridors and counties with active items (7 days)</h2>
+   <div class="tablewrap"><table><caption class="sr">Counties with active warnings or guidance</caption><thead><tr><th>County</th><th>Official</th><th>Guidance (not official)</th></tr></thead><tbody>
+    {% for r in corridors %}<tr><td><a href="/map?county={{ r.place.id }}">{{ r.place.name }}</a></td><td>{% if r.official_level %}{{ m.lvbadge(r.official_level) }}{% else %}None{% endif %}</td><td>{% if r.guidance_level %}{{ m.lvbadge(r.guidance_level, hollow=True) }}{% else %}None{% endif %}</td></tr>{% else %}<tr><td colspan="3">Nothing active.</td></tr>{% endfor %}</tbody></table></div>
+   <h3>Facility checklist</h3><ul><li>Know which counties your routes cross and check each.</li><li>Raise stock and electrical equipment off floors where flooding is possible.</li><li>Confirm staff travel plans after any Level 3 or 4 warning.</li></ul>
+  </section>
+ {% else %}
+  <section class="sect"><h2>{{ m.ico('i-people') }} Community safety</h2><p>See <a href="/prepare">Prepare</a> for guidance and emergency contacts, and <a href="/community">Community</a> for unverified reports.</p>
+   <ul>{% for o in obs[:3] %}<li>{{ o.text }} <span class="chip comm">Unverified</span></li>{% endfor %}</ul></section>
+ {% endif %}
+ <section class="sect"><h2>{{ m.ico('i-seal') }} Official warnings{{ ' for ' ~ sector }}</h2><div class="risk-list">{% for c in cards %}{{ m.risk_card(c, sector) }}{% else %}<p class="muted">None active. This does not mean there is no risk.</p>{% endfor %}</div></section>
+ <section class="sect g"><h2>{{ m.ico('i-model') }} Forecast guidance (not official)</h2><div class="risk-list">{% for c in gcards %}{{ m.risk_card(c, sector) }}{% else %}<p class="muted">None.</p>{% endfor %}</div></section>
+</div>
+{% endblock %}

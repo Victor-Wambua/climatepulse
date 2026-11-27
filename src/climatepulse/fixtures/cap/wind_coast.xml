@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-WIND-COAST-1</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>Strong winds</event>
+    <urgency>Expected</urgency>
+    <severity>Minor</severity>
+    <certainty>Likely</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>Strong winds advisory: Coastal region</headline>
+    <description>Synthetic text: strong gusts may topple signs and make small boats unsafe.</description>
+    <instruction>Secure loose items and roofing sheets. Do not launch small boats while the advisory is active.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Mombasa, Kilifi, Lamu coast (synthetic polygon)</areaDesc>
+      <polygon>-4.4,39.3 -4.4,41.2 -2.0,41.2 -2.0,39.3 -4.4,39.3</polygon>
+    </area>
+  </info>
+</alert>

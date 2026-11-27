@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-FLOOD-TANA-1</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>River flood</event>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Likely</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>Riverine flood warning: lower Tana River basin</headline>
+    <description>Synthetic text: river levels upstream are rising and are expected to spill over banks downstream.</description>
+    <instruction>Move to higher ground if you live on the floodplain. Never walk or drive through floodwater. Follow instructions from county officers.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Tana River and Garissa riverine areas (synthetic polygon)</areaDesc>
+      <polygon>-2.2,39.4 -2.2,40.5 -0.2,40.5 -0.2,39.4 -2.2,39.4</polygon>
+    </area>
+  </info>
+</alert>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}My subscription{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Your subscription</h1>
+ <div class="banner info">{{ m.ico('i-info') }}<div><strong>Bookmark this page.</strong> This private link is the only way to manage this subscription without an account. Do not share it.</div></div>
+ <dl class="facts"><dt>Place</dt><dd>{{ s.place.name }}</dd><dt>Hazards</dt><dd>{{ s.hazards|join(', ') }}</dd><dt>Minimum level</dt><dd>{{ s.min_level }} · {{ LEVEL_NAME[s.min_level] }}</dd>
+  <dt>Channels</dt><dd>{{ s.channels|join(' + ') }}{{ ' (SMS is sandbox only)' if 'sms' in s.channels }}</dd><dt>Guidance digest</dt><dd>{{ 'On' if s.digest_optin else 'Off' }}</dd>
+  <dt>Consent given</dt><dd>{{ s.consent_at|eat }}</dd></dl>
+ <h2>Delivery history</h2>
+ <div class="tablewrap"><table><caption class="sr">Messages for this subscription</caption><thead><tr><th>Type</th><th>Subject</th><th>Channel</th><th>Status</th><th>Attempts</th></tr></thead><tbody>
+  {% for d in dels %}<tr><td>{{ class_label[d.alert.alert_class] }}</td><td>{{ d.alert.subject }}</td><td>{{ d.channel }}</td><td>{{ m.status_chip(d.status.value) }}<div class="sec-note">{{ d.reason }}</div></td><td>{{ d.attempts }}</td></tr>{% else %}<tr><td colspan="5">Nothing sent yet.</td></tr>{% endfor %}</tbody></table></div>
+ <p><a class="btn sec plain" href="/alerts/manage/{{ token }}/export.json">{{ m.ico('i-download') }} Export my data</a></p>
+ <h2>Delete my subscription</h2>
+ <form method="post" action="/alerts/manage/{{ token }}/delete">{{ m.csrf_field(csrf) }}
+  <div class="field"><label for="confirm">Type DELETE to confirm</label><input id="confirm" name="confirm" type="text" autocomplete="off"></div>
+  <button class="btn danger" type="submit">Delete subscription and contact details</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!-- Authored CAP 1.2 example, modelled on spec Appendix A (A.4: child-abduction style alert with several areas and two resources). Fictional. -->
+<alert xmlns = "urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>EXAMPLE-RESCUE-0001</identifier>
+  <sender>rescue@example.invalid</sender>
+  <sent>2026-07-01T12:00:00Z</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <info>
+    <category>Rescue</category>
+    <category>Safety</category>
+    <event>Missing person alert</event>
+    <responseType>Monitor</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Extreme</severity>
+    <certainty>Likely</certainty>
+    <expires>2026-07-02T12:00:00Z</expires>
+    <senderName>Example Rescue Coordination Office</senderName>
+    <headline>Missing person alert</headline>
+    <description>Fictional description used only for parser tests.</description>
+    <contact>Call the Example Rescue line.</contact>
+    <resource><resourceDesc>Photo</resourceDesc><mimeType>image/jpeg</mimeType><uri>https://example.invalid/p.jpg</uri></resource>
+    <resource><resourceDesc>Vehicle description</resourceDesc><mimeType>text/plain</mimeType></resource>
+    <area><areaDesc>Region A</areaDesc><polygon>1.0,36.0 1.0,37.0 0.0,37.0 0.0,36.0 1.0,36.0</polygon></area>
+    <area><areaDesc>Region B</areaDesc><geocode><valueName>ExampleCode</valueName><value>B-12</value></geocode></area>
+  </info>
+</alert>

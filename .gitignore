@@ -1,2 +1,13 @@
 node_modules/
 .DS_Store
+.venv/
+__pycache__/
+*.db
+uploads/
+.demo-credentials
+.env
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+e2e-out/

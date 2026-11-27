@@ -1,0 +1,27 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!-- Authored CAP 1.2 example, modelled on the structure of the OASIS CAP 1.2 specification Appendix A (A.1: advisory level change). Fictional sender. -->
+<alert xmlns = "urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>EXAMPLE-ADVISORY-0001</identifier>
+  <sender>advisories@example.invalid</sender>
+  <sent>2026-03-02T09:30:00-05:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <source>Example Security Office</source>
+  <scope>Public</scope>
+  <code>EXAMPLE-LEVELS-V1</code>
+  <note>Authored example for parser tests only.</note>
+  <info>
+    <category>Security</category>
+    <event>Advisory level change</event>
+    <urgency>Unknown</urgency>
+    <severity>Unknown</severity>
+    <certainty>Unknown</certainty>
+    <senderName>Example Security Office</senderName>
+    <headline>Advisory level raised to Elevated</headline>
+    <description>The advisory level has been raised from Guarded to Elevated for all regions.</description>
+    <instruction>Review organisational continuity plans.</instruction>
+    <web>https://example.invalid/advisory</web>
+    <parameter><valueName>ExampleAdvisoryColor</valueName><value>YELLOW</value></parameter>
+    <area><areaDesc>Entire territory</areaDesc></area>
+  </info>
+</alert>

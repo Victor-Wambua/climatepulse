@@ -1,0 +1,36 @@
+/* ClimatePulse server-rendered additions. Tokens and base components come from the approved design (tokens.css, styles.css). */
+.protobar.syn{background:var(--comm-soft);color:var(--on-comm-soft);border-bottom:1.5px dotted var(--comm)}
+.protobar a{color:inherit}
+.top form.place{display:contents}
+.top .selects select{max-width:200px}
+.btn.plain{text-decoration:none}
+.flash{background:var(--ok-soft);color:var(--on-r0-soft);border:2px solid var(--ok);border-radius:var(--r-md);padding:var(--s3);margin-bottom:var(--s3);font-weight:600}
+.offline-banner{display:none}
+html[data-offline="1"] .offline-banner{display:flex}
+.stalebanner-top{display:none}
+.field.invalid .err{display:flex}
+.err{display:none}
+.field .err.on{display:flex}
+.hp{position:absolute;left:-9999px}
+.tablewrap table caption{caption-side:top;text-align:left;font-weight:700;padding:var(--s2) var(--s3)}
+.card .band .syn{margin-left:auto}
+.risk-list{display:grid;gap:var(--s3)}
+.cp-photo{max-width:100%;height:auto;border-radius:var(--r-sm);border:1px solid var(--line)}
+.mapbox .maplink{fill:inherit;text-decoration:none}
+.signed{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.inline{display:inline}
+.inline-form{display:inline}
+.btn-link{background:none;border:0;color:var(--brand);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 var(--s2)}
+.lvl-sel{display:inline-flex;gap:var(--s2);flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.kpis .panelbox .kpi{display:block}
+.pre{white-space:pre-wrap;word-break:break-word}
+.chip.draft{background:var(--comm-soft);color:var(--on-comm-soft);border-style:dashed;border-color:var(--comm)}
+.table-compact td,.table-compact th{padding:6px var(--s2)}
+.sec-note{font-size:.85rem;color:var(--ink-2)}
+.mapbox svg.map .mk{outline:none}
+a.mk{cursor:pointer}
+.counter{font-size:.8rem;color:var(--ink-2);text-align:right}
+@media (max-width:900px){.top .selects select{max-width:none}}
+.mkn.on-1{fill:var(--on-r1)}.mkn.on-2{fill:var(--on-r2)}.mkn.on-3{fill:var(--on-r3)}.mkn.on-4{fill:var(--on-r4)}.mkn.on-0{fill:var(--ink)}
+.map .mk.hollow .mkn{fill:var(--ink)}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}New alert subscription{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">New alert subscription</h1>{% include "_alerttabs.html" %}
+ {% if errors %}<div class="banner bad" role="alert">{{ m.ico('i-warn') }}<div><strong>Please fix the highlighted fields.</strong></div></div>{% endif %}
+ <form method="post" action="/alerts/new" novalidate id="subform">
+  {{ m.csrf_field(csrf) }}
+  <div class="formgrid">
+   <div class="field {{ 'invalid' if errors.place }}"><label for="f-county">County</label>
+    <select id="f-county" name="county" required aria-describedby="e-place">{% for c in counties %}<option value="{{ c.id }}" {{ 'selected' if county and c.id==county.id }}>{{ c.name }}</option>{% endfor %}</select>{{ m.field_err(errors,'place') }}</div>
+   <div class="field"><label for="f-sub">Subcounty (optional)</label>
+    <select id="f-sub" name="sub"><option value="">Whole county</option>{% for s in subs %}<option value="{{ s.id }}" {{ 'selected' if sub and s.id==sub.id }}>{{ s.name }}</option>{% endfor %}</select><div class="hint">Subcounty alerts still match county-level warnings (warning areas are matched to counties).</div></div>
+  </div>
+  <fieldset class="field {{ 'invalid' if errors.hazards }}"><legend>Hazards</legend><div class="opts">
+   {% for hid,hl in hazard_opts %}<label class="opt"><input type="checkbox" name="hazards" value="{{ hid }}" {{ 'checked' if hid in v.hazards }}> {{ m.ico('i-'~hid) }} {{ hl }}</label>{% endfor %}</div>{{ m.field_err(errors,'hazards') }}</fieldset>
+  <div class="field"><label for="f-min">Minimum level</label><select id="f-min" name="min_level">{% for n in range(1,5) %}<option value="{{ n }}" {{ 'selected' if v.min_level==n }}>Level {{ n }} · {{ LEVEL_NAME[n] }} and above</option>{% endfor %}</select><div class="hint">Official warnings are always on. Level 3 and 4 are never held for quiet hours.</div></div>
+  <fieldset class="field {{ 'invalid' if errors.channels }}"><legend>How should we alert you?</legend><div class="opts">
+   <label class="opt"><input type="checkbox" name="channels" value="email" {{ 'checked' if 'email' in v.channels }}> {{ m.ico('i-mail') }} Email</label>
+   <label class="opt"><input type="checkbox" name="channels" value="sms" {{ 'checked' if 'sms' in v.channels }}> {{ m.ico('i-sms') }} SMS <span class="chip syn">sandbox only</span></label></div>{{ m.field_err(errors,'channels') }}</fieldset>
+  <div class="formgrid">
+   <div class="field {{ 'invalid' if errors.email }}"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" value="{{ v.email or '' }}" aria-describedby="e-email" maxlength="254">{{ m.field_err(errors,'email') }}</div>
+   <div class="field {{ 'invalid' if errors.phone }}"><label for="f-phone">Kenyan mobile</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+254712345678" value="{{ v.phone or '' }}" aria-describedby="e-phone" maxlength="14">{{ m.field_err(errors,'phone') }}</div>
+  </div>
+  <div class="formgrid">
+   <div class="field"><label for="f-qs">SMS quiet hours start (EAT hour)</label><input id="f-qs" name="quiet_start" type="number" min="0" max="23" inputmode="numeric" value="{{ v.quiet_start or '' }}"></div>
+   <div class="field"><label for="f-qe">Quiet hours end (EAT hour)</label><input id="f-qe" name="quiet_end" type="number" min="0" max="23" inputmode="numeric" value="{{ v.quiet_end or '' }}"></div>
+  </div>
+  <div class="field"><label for="f-lang">Language</label><select id="f-lang" name="language"><option value="en">English</option><option value="sw">Kiswahili (draft level names only)</option></select></div>
+  <div class="field"><label class="opt"><input type="checkbox" name="digest" value="1" {{ 'checked' if v.digest }}> Also send an opt-in <strong>forecast guidance digest</strong> (always labelled “not an official warning”)</label></div>
+  <div class="field {{ 'invalid' if errors.consent }}"><label class="opt"><input type="checkbox" name="consent" value="1" aria-describedby="e-consent"> I agree to receive these alerts and understand ClimatePulse stores my contact details only for this purpose. I can export or delete them any time.</label>{{ m.field_err(errors,'consent') }}</div>
+  <button class="btn" type="submit">Add subscription</button>
+ </form>
+</div>
+{% endblock %}

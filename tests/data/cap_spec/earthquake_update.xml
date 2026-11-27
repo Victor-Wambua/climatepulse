@@ -1,0 +1,38 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!-- Authored CAP 1.2 example, modelled on spec Appendix A (A.3: earthquake report Update with references, two languages, resource). Fictional sender. -->
+<alert xmlns = "urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>EXAMPLE-QUAKE-0007-U1</identifier>
+  <sender>seismic@example.invalid</sender>
+  <sent>2026-06-10T04:15:00+03:00</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <scope>Public</scope>
+  <references>seismic@example.invalid,EXAMPLE-QUAKE-0007,2026-06-10T04:05:00+03:00</references>
+  <incidents>quake-example-2026-06</incidents>
+  <info>
+    <language>en-US</language>
+    <category>Geo</category>
+    <event>Earthquake</event>
+    <urgency>Past</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <senderName>Example Seismic Centre</senderName>
+    <headline>Magnitude 5.1 earthquake</headline>
+    <description>Revised magnitude 5.1 at 10 km depth. Minor damage possible near the epicentre.</description>
+    <web>https://example.invalid/quake/7</web>
+    <resource><resourceDesc>Shake map</resourceDesc><mimeType>image/png</mimeType><size>20344</size><uri>https://example.invalid/quake/7/shake.png</uri></resource>
+    <area><areaDesc>Epicentral region</areaDesc><circle>-1.20,36.80 40</circle></area>
+  </info>
+  <info>
+    <language>sw</language>
+    <category>Geo</category>
+    <event>Tetemeko la ardhi</event>
+    <urgency>Past</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <senderName>Kituo cha Mfano cha Tetemeko</senderName>
+    <headline>Tetemeko la ardhi la kipimo 5.1</headline>
+    <description>Kipimo kimerekebishwa hadi 5.1.</description>
+    <area><areaDesc>Eneo la kitovu</areaDesc><circle>-1.20,36.80 40</circle></area>
+  </info>
+</alert>

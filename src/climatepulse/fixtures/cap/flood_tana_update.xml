@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC EXAMPLE: not a real warning. Structure follows CAP v1.2. -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>SYN-FLOOD-TANA-2</identifier>
+  <sender>example-issuer@climatepulse.invalid</sender>
+  <sent>{{sent}}</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <scope>Public</scope>
+  <references>example-issuer@climatepulse.invalid,SYN-FLOOD-TANA-1,{{ref_sent}}</references>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>River flood</event>
+    <urgency>Immediate</urgency>
+    <severity>Extreme</severity>
+    <certainty>Observed</certainty>
+    <effective>{{sent}}</effective>
+    <onset>{{onset}}</onset>
+    <expires>{{expires}}</expires>
+    <senderName>Example Issuing Authority (synthetic)</senderName>
+    <headline>UPDATE: Riverine flood warning raised: lower Tana River basin</headline>
+    <description>Synthetic text: floodwater has spilled over banks; peak is expected within 24 hours.</description>
+    <instruction>Evacuate low-lying homes now. Do not enter floodwater. Follow county evacuation instructions.</instruction>
+    <web>https://example.invalid/synthetic-cap/</web>
+    <area>
+      <areaDesc>Tana River and Garissa riverine areas (synthetic polygon)</areaDesc>
+      <polygon>-2.2,39.4 -2.2,40.5 -0.2,40.5 -0.2,39.4 -2.2,39.4</polygon>
+    </area>
+  </info>
+</alert>

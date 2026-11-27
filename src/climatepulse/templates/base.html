@@ -1,0 +1,72 @@
+{%- import "macros.html" as m -%}
+<!doctype html>
+<html lang="en" data-offline="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ClimatePulse{% endblock %} · ClimatePulse</title>
+<meta name="description" content="Location-based weather risk information. Official warnings, forecast guidance and community observations are shown separately. Synthetic demonstration data.">
+<meta name="cp-generated" content="{{ generated_iso }}">
+<meta name="cp-generated-label" content="{{ generated_label }}">
+<meta name="theme-color" content="#0B4F6C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/styles.css">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+{% include "_sprite.html" %}
+<a class="skip" href="#main">Skip to content</a>
+{% if synthetic_mode %}<div class="protobar syn" role="note"><span><strong>Synthetic demonstration data</strong> · not real weather, warnings or messages<span class="long"> · nothing is sent to real people (sandbox)</span> · <a href="/sources">Sources and licence status</a></span></div>{% endif %}
+<div class="banner stale offline-banner" role="status" id="offline-banner" style="margin:0;border-radius:0">{{ m.ico('i-wifioff') }}<div><strong>You are offline.</strong> Showing the last saved copy of this page from <span id="saved-at">{{ generated_label }}</span>. Warnings may have changed since: check again when you are back online.</div></div>
+<header class="top" id="top">
+ <a class="brand" href="/map" aria-label="ClimatePulse home"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span class="bname">Climate<b>Pulse</b></span></a>
+ <form class="place" method="get" action="/search" role="search" id="searchform">
+  <div class="search">
+   <label class="sr" for="q">Search location</label>
+   <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+   <input id="q" name="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="Search county or subcounty" maxlength="40">
+   <button class="iconbtn" id="locate" type="button" aria-label="Use my location once" hidden><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg></button>
+   <ul id="sug" role="listbox" hidden></ul>
+  </div>
+ </form>
+ <form class="place selects-form" method="get" action="/map" id="placeform">
+  <div class="selects">
+   <label class="sr" for="cty">County</label>
+   <select id="cty" name="county">{% for c in counties %}<option value="{{ c.id }}" {{ 'selected' if county and c.id==county.id }}>{{ c.name }} County</option>{% endfor %}</select>
+   <label class="sr" for="sub">Subcounty</label>
+   <select id="sub" name="sub" {{ 'disabled' if not subs }}>
+    <option value="">{{ 'Whole county' if subs else 'Subcounty detail not available' }}</option>
+    {% for s in subs %}<option value="{{ s.id }}" {{ 'selected' if sub and s.id==sub.id }}>{{ s.name }}</option>{% endfor %}
+   </select>
+   <noscript><button class="btn sm" type="submit">Go</button></noscript>
+  </div>
+ </form>
+ <div class="tools">
+  <button class="btn ghost sm" id="themebtn" type="button" aria-label="Toggle dark mode"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  {% if user %}<a class="btn ghost sm" href="{{ '/ops' if user.role.value in ('operator','admin') else '/account' }}">{{ 'Operator' if user.role.value in ('operator','admin') else 'Account' }}</a>{% else %}<a class="btn ghost sm" href="/login">Sign in</a>{% endif %}
+ </div>
+</header>
+<div class="shell">
+ <nav class="rail" aria-label="Main">
+  {% for key,href,icon,label in nav %}<a href="{{ href }}{{ '?county='~county.id if county and key in ('map','sector','alerts','prepare','community') else '' }}" {{ 'aria-current=page' if active==key }}>{{ m.ico(icon) }}<span>{{ label }}</span></a>{% endfor %}
+  <div class="sep"></div>
+  <a href="/sources" {{ 'aria-current=page' if active=='sources' }}>{{ m.ico('i-info') }}<span>Sources</span></a>
+  <a href="/settings" {{ 'aria-current=page' if active=='more' }}>{{ m.ico('i-gear') }}<span>Settings</span></a>
+ </nav>
+ <main id="main" tabindex="-1" class="{{ 'flush' if wide }}">
+  {% if flash %}<div class="flash" role="status">{{ flash }}</div>{% endif %}
+  {% block content %}{% endblock %}
+ </main>
+</div>
+<nav class="tabbar" aria-label="Main (mobile)">
+ {% for key,href,icon,label in tabbar %}<a href="{{ href }}" {{ 'aria-current=page' if active==key }}>{{ m.ico(icon) }}<span>{{ label }}</span></a>{% endfor %}
+</nav>
+<div class="disclaimer">ClimatePulse repackages official information and labelled model guidance. It is not an issuing authority. Follow instructions from the Kenya Meteorological Department, NDOC and your county. Alerts by email/SMS can fail or be delayed. <a href="/sources">Limits and sources</a>.</div>
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dlgbox"><div class="dlghead"><h2 id="dlgt"></h2><button class="iconbtn" id="dlgx" type="button" aria-label="Close dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="dlgb"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="places-json" type="application/json">{{ places_json|safe }}</script>
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>

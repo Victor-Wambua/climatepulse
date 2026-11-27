@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<div class="page"><h1 tabindex="-1">Alerts</h1>{% include "_alerttabs.html" %}
+ <p>Get an email (or SMS: sandbox only) when a validated <strong>official</strong> warning covers your place. Forecast guidance is only sent as an opt-in digest and is always labelled <em>not an official warning</em>.</p>
+ {% if user %}
+  <h2>Your subscriptions</h2>
+  {% for s in subs %}<div class="panelbox" style="margin-bottom:var(--s3)"><strong>{{ s.place.name }}</strong> · hazards: {{ s.hazards|join(', ') }} · minimum level {{ s.min_level }} · {{ s.channels|join(' + ') }}{{ ' (SMS is sandbox only)' if 'sms' in s.channels }}</div>{% else %}<p class="muted">No subscriptions yet.</p>{% endfor %}
+ {% else %}
+  <p>You do not need an account. After subscribing you get a private management link to see delivery status, export or delete your data. <a href="/login">Sign in</a> or <a href="/register">register</a> to keep subscriptions under an account.</p>
+ {% endif %}
+ <p><a class="btn plain" href="/alerts/new?county={{ county.id }}">{{ m.ico('i-plus') }} Add a subscription</a></p>
+</div>
+{% endblock %}
