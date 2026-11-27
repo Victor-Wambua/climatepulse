@@ -6,9 +6,9 @@ import re
 from pathlib import Path
 
 import pytest
-from e2e.conftest import PW, advance, clock_now
 
 from climatepulse.crypto import totp_now
+from e2e.conftest import PW, advance, clock_now
 
 pytestmark = pytest.mark.e2e
 SHOTS = Path(__file__).resolve().parents[2] / "docs" / "screenshots"

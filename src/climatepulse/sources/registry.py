@@ -41,7 +41,7 @@ DEFAULT_SOURCES: list[dict[str, Any]] = [
          attribution="Weather data by Open-Meteo.com (CC BY 4.0)", data_class="verified live", min_fetch_interval_s=3600),
     dict(id="synthetic-rainfall", name="Synthetic CHIRPS-style rainfall fixture", short="Synthetic rainfall", source_class=SourceClass.FORECAST_GUIDANCE,
          adapter="rainfall", cadence="Static fixture", max_age_minutes=60 * 24 * 365, enabled=True, is_synthetic=True,
-         terms_status=TermsStatus.SYNTHETIC, terms_note="Generated with a seeded random generator; not CHIRPS data.",
+         terms_status=TermsStatus.SYNTHETIC, terms_note="Produced by a seeded random generator; not CHIRPS data.",
          attribution="Synthetic demonstration data (not CHIRPS)", data_class="synthetic test data"),
     dict(id="chirps", name="CHIRPS v3 rainfall (UCSB Climate Hazards Center)", short="CHIRPS", source_class=SourceClass.FORECAST_GUIDANCE,
          adapter="rainfall", url="https://www.chc.ucsb.edu/data/chirps", cadence="Pentad/dekad summaries", max_age_minutes=60 * 24 * 10,
