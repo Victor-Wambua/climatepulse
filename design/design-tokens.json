@@ -1,0 +1,38 @@
+{
+ "meta":{"name":"ClimatePulse tokens","note":"Source of truth. Run tools/tokens.mjs to regenerate design-tokens.css and prototype/tokens.css"},
+ "light":{
+  "paper":"#F2F5F8","surface":"#FFFFFF","sunken":"#E4EAEF","ink":"#0E2233","ink-2":"#3A5063","line":"#C3CFD8","line-strong":"#5F7A8E",
+  "brand":"#0B4F6C","on-brand":"#FFFFFF","brand-soft":"#D3E7F0","on-brand-soft":"#08384D","focus":"#0A5FBF",
+  "official":"#0E2233","on-official":"#FFFFFF",
+  "guide":"#3F4C8A","guide-soft":"#E8EBF7","on-guide-soft":"#2B3566",
+  "comm":"#7A5420","comm-soft":"#F5EEDF","on-comm-soft":"#553A14",
+  "r0":"#2A7A4B","r0-soft":"#DDF0E4","on-r0-soft":"#14502F",
+  "r1":"#F2C14E","on-r1":"#2B2000","r1-soft":"#FFF3CC","on-r1-soft":"#4A3700","r1-text":"#6E5000",
+  "r2":"#EE8A2B","on-r2":"#2A1500","r2-soft":"#FFE5CC","on-r2-soft":"#5A2C00","r2-text":"#8F4300",
+  "r3":"#C2301D","on-r3":"#FFFFFF","r3-soft":"#FADAD4","on-r3-soft":"#7A1A0D","r3-text":"#A92816",
+  "r4":"#6A1B58","on-r4":"#FFFFFF","r4-soft":"#EBD4E5","on-r4-soft":"#4F1042","r4-text":"#6A1B58",
+  "stale":"#5C5646","stale-soft":"#ECE9E0","on-stale-soft":"#454033",
+  "ok":"#1B6B3A","ok-soft":"#DDF0E4","bad":"#A92816","bad-soft":"#FADAD4","info":"#0B4F6C","info-soft":"#D3E7F0",
+  "chart-now":"#0B4F6C","chart-norm":"#5A7589","chart-band":"#CFDFE9","chart-dry":"#8A5A12",
+  "map-land":"#E1E8ED","map-water":"#BCD5E3","map-line":"#8EA3B2"
+ },
+ "dark":{
+  "paper":"#0A1620","surface":"#11222F","sunken":"#0C1A25","ink":"#E7F0F6","ink-2":"#A9BDCC","line":"#2A4052","line-strong":"#7C96A9",
+  "brand":"#6CC3E0","on-brand":"#05222F","brand-soft":"#133A4E","on-brand-soft":"#C4E9F6","focus":"#7DB8FF",
+  "official":"#E7F0F6","on-official":"#0E2233",
+  "guide":"#9DAAE0","guide-soft":"#1A2140","on-guide-soft":"#CDD5F4",
+  "comm":"#D2AB66","comm-soft":"#2A2112","on-comm-soft":"#EEDDB8",
+  "r0":"#5CC488","r0-soft":"#123826","on-r0-soft":"#BDEBD1",
+  "r1":"#F2C14E","on-r1":"#2B2000","r1-soft":"#3A3010","on-r1-soft":"#FBE7A6","r1-text":"#F2C14E",
+  "r2":"#F08F33","on-r2":"#2A1500","r2-soft":"#432609","on-r2-soft":"#FFD6AB","r2-text":"#F08F33",
+  "r3":"#F2665A","on-r3":"#240500","r3-soft":"#45201B","on-r3-soft":"#FFC9C2","r3-text":"#F2665A",
+  "r4":"#D590C8","on-r4":"#2B0A24","r4-soft":"#3A1D35","on-r4-soft":"#F2CCEA","r4-text":"#D590C8",
+  "stale":"#C4BDA8","stale-soft":"#26241D","on-stale-soft":"#DDD7C4",
+  "ok":"#5CC488","ok-soft":"#123826","bad":"#F2665A","bad-soft":"#45201B","info":"#6CC3E0","info-soft":"#133A4E",
+  "chart-now":"#6CC3E0","chart-norm":"#9DB3C3","chart-band":"#1C3649","chart-dry":"#D9A24A",
+  "map-land":"#162B3A","map-water":"#0C2433","map-line":"#4B6579"
+ },
+ "type":{"display":"\"DIN Alternate\",\"Bahnschrift\",\"Roboto Condensed\",\"Arial Narrow\",system-ui,sans-serif","body":"system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif","mono":"ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"},
+ "space":[0,4,8,12,16,24,32,48],
+ "radius":{"sm":4,"md":8,"lg":14}
+}
