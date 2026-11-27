@@ -209,3 +209,16 @@ def test_api_docs_and_openapi(client):
     assert "/api/v1/subscriptions" in spec["paths"] and "/api/v1/places/{place_id}/risks" in spec["paths"]
     assert client.get("/api/docs").status_code == 200
     assert PW
+
+
+def test_map_has_mobile_alert_summary_with_text_and_level(client, seeded):
+    html = client.get("/map?county=garissa&window=168").text
+    m = re.search(r'<a class="mstatus[^"]*" href="#official"[^>]*>(.*?)</a>', html, re.S)
+    assert m and "Official warning: Level 3" in m.group(1) and "Take action" in m.group(1)
+
+
+def test_ops_pages_hide_place_pickers(client, seeded, clock):
+    make_user(seeded, "op-ux@demo.invalid", Role.OPERATOR)
+    sign_in(client, seeded, "op-ux@demo.invalid", clock)
+    assert 'class="area-ops"' in client.get("/ops").text
+    assert 'class="area-ops"' not in client.get("/map").text

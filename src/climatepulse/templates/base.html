@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/static/css/styles.css">
 <link rel="stylesheet" href="/static/css/app.css">
 </head>
-<body>
+<body class="{{ 'area-ops' if active == 'ops' }}">
 {% include "_sprite.html" %}
 <a class="skip" href="#main">Skip to content</a>
 {% if synthetic_mode %}<div class="protobar syn" role="note"><span><strong>Synthetic demonstration data</strong> · not real weather, warnings or messages<span class="long"> · nothing is sent to real people (sandbox)</span> · <a href="/sources">Sources and licence status</a></span></div>{% endif %}

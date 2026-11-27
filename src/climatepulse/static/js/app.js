@@ -72,6 +72,8 @@
     var t = b.getAttribute("data-copy");
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Copied"); }, function () { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); safe(function () { document.execCommand("copy"); }); ta.remove(); toast("Copied"); });
   });
+  // map: bring the selected place into view inside the sideways-scrolling map on small screens
+  safe(function () { var mb = $(".mapbox"), sel = mb && mb.querySelector("a.mk.sel"); if (mb && sel && mb.scrollWidth > mb.clientWidth) { var r = sel.getBoundingClientRect(), m = mb.getBoundingClientRect(); mb.scrollLeft += (r.left + r.width / 2) - (m.left + m.width / 2); } });
   // counter
   var ot = $("#o-text"), oc = $("#o-count"); if (ot && oc) { var upd = function () { oc.textContent = ot.value.length; }; ot.addEventListener("input", upd); upd(); }
   // offline state

@@ -36,3 +36,25 @@ a.mk{cursor:pointer}
 .map .mk.hollow .mkn{fill:var(--ink)}
 .mono,dd{overflow-wrap:anywhere}
 .layers a,.layers a:hover{text-decoration:none}.layers a.chip{color:var(--ink)}.layers a.chip.info{color:var(--info)}
+
+/* UX review: touch targets, mobile alert summary, pan hint */
+.mstatus,.panhint{display:none}
+.layers .chip{min-height:44px}
+.opt{min-height:44px;display:flex;align-items:center;gap:var(--s2)}
+.opt input[type=checkbox],.checkrow input[type=checkbox],#set-lite{width:24px;height:24px}
+input[type=number],input[type=date]{min-height:44px}
+.disclaimer a,.protobar a,.crumb a,.mapnote a{display:inline-block;padding:12px 4px;margin:-12px 0}
+.tablewrap{overflow-x:auto}
+.tablewrap:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (max-width:900px){
+ .mstatus{display:flex;align-items:center;gap:var(--s3);padding:var(--s3);margin:var(--s2) var(--s3);border:2px solid var(--ink);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-size:1rem}
+ .mstatus.bad{border-color:var(--bad);background:var(--bad-soft)}
+ .mstatus.info{border-color:var(--info);background:var(--info-soft)}
+ .mstatus.ok{border-color:var(--ok);background:var(--ok-soft)}
+ .panhint{display:inline}
+}
+#set-lite{width:24px;height:24px}
+/* operator console: place pickers do not apply; keep every tab visible on small screens */
+.area-ops form.place{display:none}
+.area-ops .top .tools{margin-left:auto}
+@media (max-width:900px){.area-ops .tabs{flex-wrap:wrap;overflow-x:visible}.area-ops .tabs a{padding:10px var(--s3)}}

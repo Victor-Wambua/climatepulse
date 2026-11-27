@@ -16,8 +16,9 @@
    <a class="btn ghost sm plain" href="/map?{{ q }}&window={{ win }}&layer={{ layer }}&lite={{ '0' if lite else '1' }}" data-lite-toggle="{{ '0' if lite else '1' }}">{{ 'Show map' if lite else 'Lite mode (no map)' }}</a>
    {% if tiles_on %}<a class="btn ghost sm plain" href="/static/tilemap.html?{{ q }}">Tile map (optional)</a>{% endif %}
   </div>
+  <a class="mstatus {{ 'bad' if top>=3 else ('info' if top else 'ok') }}" href="#official" aria-hidden="true" tabindex="-1">{{ m.lv(top, big=True) }}<span>{% if top %}<strong>Official warning: Level {{ top }} · {{ LEVEL_NAME[top] }}</strong>{% else %}<strong>No active official warning</strong>{% endif %}<br>{{ county.name }} · {{ cards_gd|length }} guidance item{{ 's' if cards_gd|length != 1 }} (not official) · details below</span></a>
   {% if not lite %}
-  <div class="mapbox">
+  <div class="mapbox" data-pan-hint="1">
    <svg class="map" viewBox="0 0 620 715" role="group" aria-label="Schematic map of Kenya with county risk markers. Use the county list or the search box as an alternative." preserveAspectRatio="xMidYMid meet">
     <defs>{% for n in range(1,5) %}{% set sz = [0,14,9,6,4][n] %}<pattern id="hp{{ n }}" width="{{ sz }}" height="{{ sz }}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="100%" height="100%" fill="var(--surface)" fill-opacity=".35"/><line x1="0" y1="0" x2="0" y2="{{ sz }}" stroke="var(--r{{ n }})" stroke-width="{{ [0,3,3.5,4,4][n] }}"/></pattern>{% endfor %}</defs>
     <rect width="620" height="715" fill="var(--sunken)"/>
@@ -41,7 +42,7 @@
      </a>{% endfor %}
     <g transform="translate(570,40)" aria-hidden="true"><path d="M0 14V-14M-6-6L0-14L6-6" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="0" y="28" text-anchor="middle" class="mkn">N</text></g>
    </svg>
-   <div class="mapnote">Schematic map, not survey-grade. Boundary data licence unverified.</div>
+   <div class="mapnote">Schematic map, not survey-grade. Boundary data licence unverified. <span class="panhint">Scroll the map sideways to see all of Kenya.</span></div>
   </div>
   {{ m.legend() }}
   {% endif %}
