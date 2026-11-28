@@ -56,7 +56,7 @@
 <symbol id="i-l4" viewBox="0 0 24 24"><path d="M8 1.5h8L22.5 8v8L16 22.5H8L1.5 16V8z"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div id="protobar" class="protobar"><span><strong>Simulated — design prototype</strong> · Synthetic demonstration data<span class="long"> · No real alerts or messages are sent</span></span>
+<div id="protobar" class="protobar" role="region" aria-label="Prototype notice"><span><strong>Simulated — design prototype</strong> · Synthetic demonstration data<span class="long"> · No real alerts or messages are sent</span></span>
  <label>Scenario <select id="scenario" aria-label="Prototype scenario">
   <option value="normal">Normal day</option><option value="stale">Stale data</option><option value="down">Provider down</option><option value="offline">Offline</option><option value="quiet">All clear (no alerts)</option><option value="loading">Loading</option></select></label>
 </div>
@@ -73,6 +73,7 @@
   <label class="sr" for="cty">County</label><select id="cty"></select>
   <label class="sr" for="sub">Subcounty</label><select id="sub"></select>
  </div>
+ <button class="btn ghost placetoggle" id="placetoggle" type="button" aria-expanded="true" aria-controls="q cty sub" data-act="ptoggle"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg><span class="ptl">Choose a place</span><span class="ptc">Change place</span></button>
  <div class="tools">
   <button class="btn ghost sm" id="langbtn" type="button" aria-label="Language: English. Switch to Kiswahili">EN</button>
   <button class="btn ghost sm" id="themebtn" type="button" aria-label="Toggle dark mode"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
@@ -83,7 +84,7 @@
  <main id="main" tabindex="-1"></main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Main (mobile)"></nav>
-<div class="disclaimer" id="disc">ClimatePulse repackages official information and labelled model guidance. It is not an issuing authority. Follow instructions from the Kenya Meteorological Department, NDOC and your county. Alerts by email/SMS can fail or be delayed.</div>
+<footer class="disclaimer" id="disc">ClimatePulse repackages official information and labelled model guidance. It is not an issuing authority. Follow instructions from the Kenya Meteorological Department, NDOC and your county. Alerts by email/SMS can fail or be delayed.</footer>
 <dialog id="dlg" aria-labelledby="dlgt"><div class="dlgbox"><div class="dlghead"><h2 id="dlgt"></h2><button class="iconbtn" id="dlgx" type="button" aria-label="Close dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="dlgb"></div></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>

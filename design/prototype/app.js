@@ -403,6 +403,14 @@ function syncChrome(){$('#langbtn').textContent=S.lang==='sw'?'SW':'EN';$('#lang
 // ---------- router
 function route(){const h=location.hash.replace(/^#\/?/,'')||'map';return h.split('?')[0]}
 let firstRender=true;
+function enhance(){
+ document.querySelectorAll('.tablewrap').forEach(w=>{const t=w.querySelector('table');if(!t)return;const cap=t.querySelector('caption');
+  w.setAttribute('tabindex','0');w.setAttribute('role','region');w.setAttribute('aria-label',cap?cap.textContent:'Table');
+  let h=w.previousElementSibling&&w.previousElementSibling.classList.contains('scrollhint')?w.previousElementSibling:null;const over=w.scrollWidth>w.clientWidth+2;
+  if(over&&!h){h=document.createElement('p');h.className='scrollhint';h.textContent='Scroll this table sideways to see every column.';w.parentNode.insertBefore(h,w)}
+  if(h)h.classList.toggle('on',over)});
+ const top=$('#top'),pt=$('#placetoggle');if(top&&pt){const onMap=location.hash.indexOf('#/map')===0||location.hash===''||location.hash==='#/';const p=D.place(S.placeId);$('.ptl',pt).textContent=(S.subId?S.subId+', ':'')+(p?p.name:'Choose a place')+' County';if(!pt.dataset.keep){top.classList.toggle('pcollapsed',!onMap);pt.setAttribute('aria-expanded',onMap?'true':'false')}}
+}
 function render(){
  const r=route();const parts=r.split('/');const k=parts[0];let html='';const main=$('#main');main.classList.remove('flush');
  if(k==='map'){if(parts[1]&&D.place(parts[1])){S.placeId=parts[1];S.subId=parts[2]?decodeURIComponent(parts[2]):''}main.classList.add('flush');html=vMap();document.title=`${D.place(S.placeId).name} — ClimatePulse prototype`}
@@ -423,6 +431,7 @@ function render(){
  if(k==='community'&&parts[1]==='new'){const t=$('#o-text');if(t)t.addEventListener('input',()=>{$('#o-count').textContent=t.value.length+' / 280'})}
  const h1=$('main h1[tabindex]');if(h1&&firstRender===false){h1.focus({preventScroll:true})}firstRender=false;
  if(!(k==='map'&&main.dataset.keepScroll))window.scrollTo(0,0);delete main.dataset.keepScroll;
+ enhance();
 }
 function fillSubSel(){const p=$('#f-place'),s=$('#f-sub');const f=()=>{const pl=D.place(p.value);s.innerHTML=`<option value="">${pl&&pl.subs.length?'Whole county':'County level only'}</option>`+(pl?pl.subs.map(x=>`<option>${esc(x)}</option>`).join(''):'');s.disabled=!(pl&&pl.subs.length)};p.addEventListener('change',f);f()}
 window.addEventListener('hashchange',render);
@@ -497,7 +506,9 @@ document.addEventListener('click',e=>{
  else if(a==='del-all'){openDlg('Delete all your data?',`<p>This removes your subscriptions, contact details and observations. It cannot be undone. Type <strong>DELETE</strong> to confirm.</p><div class="field" id="delf"><label for="delt">Confirmation</label><input id="delt" type="text" autocomplete="off"><div class="err" style="display:none" id="dele">${ico('i-warn')}<span>Type DELETE exactly.</span></div></div><div class="row"><button class="btn danger" data-act="del-all-yes">Delete everything</button><button class="btn ghost" data-act="closedlg">Cancel</button></div>`)}
  else if(a==='del-all-yes'){if($('#delt').value!=='DELETE'){$('#dele').style.display='flex';$('#delt').setAttribute('aria-invalid','true');$('#delt').focus();return}S.subs=[];S.obs=S.obs.filter(o=>!o.by.startsWith('You'));dlg.close();toast('All your data was deleted (simulated)');render()}
  else if(a==='geo'){dlg.close();S.placeId='kisumu';S.subId='Kisumu East';location.hash='#/map/kisumu/'+encodeURIComponent('Kisumu East');toast('Location used once; not stored.')}
- else if(a==='mod'){const o=S.obs.find(x=>x.id===id);o.status=b.dataset.v;o.checked=(b.dataset.v==='verified'?'Reviewed by county operator (synthetic)':'Rejected by operator (synthetic)');S.audit.unshift({at:new Date(now()).toISOString(),who:'operator.kisumu@example.test',what:(b.dataset.v==='verified'?'Reviewed ':'Rejected ')+'observation '+id});toast(b.dataset.v==='verified'?'Marked as reviewed (still not official)':'Observation rejected');render()}
+ else if(a==='mod'&&b.dataset.v==='rejected'){openDlg('Reject this report?',`<p>It will not be shown publicly and the reporter is not told. The decision is recorded in the audit log.</p><div class="row"><button class="btn danger" data-act="mod-yes" data-id="${id}">Yes, reject this report</button><button class="btn ghost" data-act="closedlg">Keep it</button></div>`)}
+ else if(a==='mod'||a==='mod-yes'){const o=S.obs.find(x=>x.id===id);if(a==='mod-yes'){b.dataset.v='rejected';dlg.close()}o.status=b.dataset.v;o.checked=(b.dataset.v==='verified'?'Reviewed by county operator (synthetic)':'Rejected by operator (synthetic)');S.audit.unshift({at:new Date(now()).toISOString(),who:'operator.kisumu@example.test',what:(b.dataset.v==='verified'?'Reviewed ':'Rejected ')+'observation '+id});toast(b.dataset.v==='verified'?'Marked as reviewed (still not official)':'Observation rejected');render()}
+ else if(a==='ptoggle'){const top=$('#top');const open=b.getAttribute('aria-expanded')==='true';top.classList.toggle('pcollapsed',open);b.setAttribute('aria-expanded',open?'false':'true');b.dataset.keep='1';if(!open){const q=$('#q');if(q)q.focus()}}
  else if(a==='onb-back'){S.onb.step--;render()}
  else if(a==='onb-skip'){finishOnb(false)}
 });

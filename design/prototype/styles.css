@@ -258,3 +258,43 @@ pre.xml{background:var(--sunken);border:1px solid var(--line-strong);border-radi
 @media (max-width:480px){.bname{font-size:1.15rem}.protobar{padding:4px var(--s3)}dl.facts{grid-template-columns:1fr}dl.facts dt{margin-top:6px}}
 html[data-lite=true] .mapbox{display:none}
 @media print{.protobar,.top,.rail,.tabbar,.disclaimer{display:none}}
+
+/* Round 2: place picker collapse, table cards and scroll regions, reject confirmation, print */
+.placetoggle{display:none}
+.tablewrap:focus-visible,pre.xml:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scrollhint{display:none;font-size:.8rem;color:var(--ink-2);margin:0 0 var(--s1);align-items:center;gap:6px}
+.scrollhint.on{display:flex}
+@media (max-width:900px){
+ .placetoggle{display:inline-flex;order:2;flex:1 1 100%;justify-content:flex-start;text-align:left;min-width:0}
+ .placetoggle .ptl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+ .placetoggle .ptc{font-weight:600;color:var(--brand);text-decoration:underline}
+ .top.pcollapsed .search,.top.pcollapsed .selects{display:none}
+ .area-ops .placetoggle{display:none}
+ /* inline links in running text get a 44px hit area without changing how the text wraps */
+ main p a:not(.btn),main li a:not(.btn),main dd a:not(.btn),main td a:not(.btn),.sec-note a,.disclaimer a{position:relative}
+ main p a:not(.btn)::after,main li a:not(.btn)::after,main dd a:not(.btn)::after,main td a:not(.btn)::after,.sec-note a::after,.disclaimer a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+ main li{margin-block:2px}
+}
+/* Print: reports and exports print as plain readable pages */
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#000;padding:0;display:block;font-size:11pt}
+ .protobar{display:block;border:1px solid #000;background:#fff;color:#000;font-size:9pt}
+ .protobar,.disclaimer,.banner,.card,.panelbox{break-inside:avoid}
+ .top,.rail,.tabbar,.skip,.offline-banner,#toast,#dlg,.maptools,.legend,.mapbox,.mstatus,.scrollhint,.placetoggle,.btn,.iconbtn,.layers,.seg,.tabs,form.place{display:none!important}
+ .shell{display:block}
+ main,.page,.mapview,.panel{display:block;max-width:none;padding:0;border:0;position:static;max-height:none;overflow:visible}
+ .tablewrap{overflow:visible;border:0}
+ table{font-size:9.5pt}
+ th{background:#eee!important;color:#000}
+ th,td{border-bottom:1px solid #999}
+ tr{break-inside:avoid}
+ .card.official{border:2px solid #000}.card.guide{border:2px dashed #000}.card.comm{border:2px dotted #000}
+ .card .band,.chip,.lvbadge,.banner{background:#fff!important;color:#000!important;border:1px solid #000}
+ .card .band{border-width:0 0 1px}
+ a{color:#000;text-decoration:underline}
+ a[href^="/"]:not(.mk):not(.skip)::after{content:" (" attr(href) ")";font-size:.8em;color:#444;word-break:break-all}
+ pre.xml{max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-all;border:1px solid #000}
+ .disclaimer{display:block;border-top:1px solid #000;color:#000;background:#fff;margin-top:12pt}
+ details>summary{color:#000;min-height:0}
+}

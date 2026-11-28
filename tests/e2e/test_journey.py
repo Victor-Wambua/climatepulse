@@ -7,25 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from climatepulse.crypto import totp_now
-from e2e.conftest import PW, advance, clock_now
+from e2e.axe_helpers import _SECRETS, login
+from e2e.conftest import advance
 
 pytestmark = pytest.mark.e2e
 SHOTS = Path(__file__).resolve().parents[2] / "docs" / "screenshots"
 
 
 def operator_login(page, base, secret=None):
-    page.goto(base + "/login")
-    page.fill("#l-e", "operator@demo.invalid")
-    page.fill("#l-p", PW)
-    page.click("button:has-text('Continue')")
-    page.wait_for_url(re.compile("/login/mfa"))
-    if page.locator("p.mono.pre").count():
-        secret = page.locator("p.mono.pre").first.inner_text().strip()
-    page.fill("#m-c", totp_now(secret, at=clock_now(base)))
-    page.click("button:has-text('Verify')")
-    page.wait_for_url(re.compile("/ops"))
-    return secret
+    """Sign in as the operator; the TOTP secret is shared with the other e2e modules (the account enrols once per server)."""
+    login(page, base, "operator@demo.invalid")
+    return _SECRETS.get("operator@demo.invalid")
 
 
 def test_full_journey(server, pw):
