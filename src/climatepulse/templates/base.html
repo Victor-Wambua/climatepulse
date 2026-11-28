@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="/static/css/styles.css">
 <link rel="stylesheet" href="/static/css/app.css">
 </head>
-<body class="{{ 'area-ops' if active == 'ops' }}">
+<body class="{{ 'area-ops' if active == 'ops' }}" data-nav="{{ active }}">
 {% include "_sprite.html" %}
 <a class="skip" href="#main">Skip to content</a>
-{% if synthetic_mode %}<div class="protobar syn" role="note"><span><strong>Synthetic demonstration data</strong> · not real weather, warnings or messages<span class="long"> · nothing is sent to real people (sandbox)</span> · <a href="/sources">Sources and licence status</a></span></div>{% endif %}
+{% if synthetic_mode %}<div class="protobar syn" role="region" aria-label="Synthetic data notice"><span><strong>Synthetic demonstration data</strong> · not real weather, warnings or messages<span class="long"> · nothing is sent to real people (sandbox)</span> · <a href="/sources">Sources and licence status</a></span></div>{% endif %}
 <div class="banner stale offline-banner" role="status" id="offline-banner" style="margin:0;border-radius:0">{{ m.ico('i-wifioff') }}<div><strong>You are offline.</strong> Showing the last saved copy of this page from <span id="saved-at">{{ generated_label }}</span>. Warnings may have changed since: check again when you are back online.</div></div>
 <header class="top" id="top">
  <a class="brand" href="/map" aria-label="ClimatePulse home"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span class="bname">Climate<b>Pulse</b></span></a>
@@ -43,6 +43,7 @@
    <noscript><button class="btn sm" type="submit">Go</button></noscript>
   </div>
  </form>
+ <button class="btn ghost placetoggle" id="placetoggle" type="button" aria-expanded="false" aria-controls="searchform placeform" hidden>{{ m.ico('i-locate') }}<span class="ptl">{{ (sub.name ~ ', ' if sub) ~ county.name ~ ' County' if county else 'Choose a place' }}</span><span class="ptc">Change place</span></button>
  <div class="tools">
   <button class="btn ghost sm" id="themebtn" type="button" aria-label="Toggle dark mode"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
   {% if user %}<a class="btn ghost sm" href="{{ '/ops' if user.role.value in ('operator','admin') else '/account' }}">{{ 'Operator' if user.role.value in ('operator','admin') else 'Account' }}</a>{% else %}<a class="btn ghost sm" href="/login">Sign in</a>{% endif %}
@@ -63,7 +64,7 @@
 <nav class="tabbar" aria-label="Main (mobile)">
  {% for key,href,icon,label in tabbar %}<a href="{{ href }}" {{ 'aria-current=page' if active==key }}>{{ m.ico(icon) }}<span>{{ label }}</span></a>{% endfor %}
 </nav>
-<div class="disclaimer">ClimatePulse repackages official information and labelled model guidance. It is not an issuing authority. Follow instructions from the Kenya Meteorological Department, NDOC and your county. Alerts by email/SMS can fail or be delayed. <a href="/sources">Limits and sources</a>.</div>
+<footer class="disclaimer">ClimatePulse repackages official information and labelled model guidance. It is not an issuing authority. Follow instructions from the Kenya Meteorological Department, NDOC and your county. Alerts by email/SMS can fail or be delayed. <a href="/sources">Limits and sources</a>.</footer>
 <dialog id="dlg" aria-labelledby="dlgt"><div class="dlgbox"><div class="dlghead"><h2 id="dlgt"></h2><button class="iconbtn" id="dlgx" type="button" aria-label="Close dialog"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="dlgb"></div></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script id="places-json" type="application/json">{{ places_json|safe }}</script>

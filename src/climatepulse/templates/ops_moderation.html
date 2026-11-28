@@ -6,5 +6,5 @@
  {% for o in rows %}<div class="risk-list" style="margin-bottom:var(--s3)">{{ m.obs_card(o) }}
   {% if o.photo_path %}<p><img class="cp-photo" src="/media/obs/{{ o.id }}" alt="Submitted photo (unreviewed)" width="240"></p>{% endif %}
   <form method="post" action="/ops/moderation/{{ o.id }}" class="row">{{ m.csrf_field(csrf) }}<label class="sr" for="n{{ o.id }}">Note</label><input id="n{{ o.id }}" name="note" placeholder="Optional note" maxlength="200">
-   <button class="btn sm" name="action" value="review" type="submit">Mark as reviewed</button><button class="btn danger sm" name="action" value="reject" type="submit">Reject</button></form></div>{% else %}<p class="muted">Nothing waiting in your area.</p>{% endfor %}</div>
+   <button class="btn sm" name="action" value="review" type="submit">Mark as reviewed</button><details class="confirm"><summary class="btn sec sm">Reject&hellip;</summary><div class="confirmbox" role="group" aria-label="Confirm rejection"><p><strong>Reject this report?</strong> It will not be shown publicly and the reporter is not told. The decision and your note are recorded in the audit log.</p><button class="btn danger sm" name="action" value="reject" type="submit">Yes, reject this report</button></div></details></form></div>{% else %}<p class="muted">Nothing waiting in your area.</p>{% endfor %}</div>
 {% endblock %}

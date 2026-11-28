@@ -33,7 +33,7 @@ a.mk{cursor:pointer}
 .counter{font-size:.8rem;color:var(--ink-2);text-align:right}
 @media (max-width:900px){.top .selects select{max-width:none}}
 .mkn.on-1{fill:var(--on-r1)}.mkn.on-2{fill:var(--on-r2)}.mkn.on-3{fill:var(--on-r3)}.mkn.on-4{fill:var(--on-r4)}.mkn.on-0{fill:var(--ink)}
-.map .mk.hollow .mkn{fill:var(--ink)}
+.map .mk.hollow .mkn,.map .mkn.hollow{fill:var(--ink)}
 .mono,dd{overflow-wrap:anywhere}
 .layers a,.layers a:hover{text-decoration:none}.layers a.chip{color:var(--ink)}.layers a.chip.info{color:var(--info)}
 
@@ -43,7 +43,7 @@ a.mk{cursor:pointer}
 .opt{min-height:44px;display:flex;align-items:center;gap:var(--s2)}
 .opt input[type=checkbox],.checkrow input[type=checkbox],#set-lite{width:24px;height:24px}
 input[type=number],input[type=date]{min-height:44px}
-.disclaimer a,.protobar a,.crumb a,.mapnote a{display:inline-block;padding:12px 4px;margin:-12px 0}
+.disclaimer a,.protobar a,.crumb a,.mapnote a{display:inline-block;padding:14px 4px;margin:-14px 0}
 .tablewrap{overflow-x:auto}
 .tablewrap:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media (max-width:900px){
@@ -57,4 +57,61 @@ input[type=number],input[type=date]{min-height:44px}
 /* operator console: place pickers do not apply; keep every tab visible on small screens */
 .area-ops form.place{display:none}
 .area-ops .top .tools{margin-left:auto}
-@media (max-width:900px){.area-ops .tabs{flex-wrap:wrap;overflow-x:visible}.area-ops .tabs a{padding:10px var(--s3)}}
+@media (max-width:900px){.tabs{flex-wrap:wrap;overflow-x:visible}.tabs a{padding:10px var(--s3)}}
+
+/* Round 2: place picker collapse, table cards and scroll regions, reject confirmation, print */
+.placetoggle{display:none}
+.tablewrap:focus-visible,pre.xml:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.scrollhint{display:none;font-size:.8rem;color:var(--ink-2);margin:0 0 var(--s1);align-items:center;gap:6px}
+.scrollhint.on{display:flex}
+details.confirm{display:inline-block}
+details.confirm>summary{display:inline-flex;min-height:44px;color:var(--bad);border:1.5px solid var(--bad);border-radius:var(--r-md);padding:4px var(--s3);font-size:.9rem;font-weight:600;background:var(--surface);list-style:none}
+details.confirm>summary::-webkit-details-marker{display:none}
+details.confirm[open]>summary{background:var(--bad-soft)}
+.confirmbox{margin-top:var(--s2);padding:var(--s3);border:2px solid var(--bad);border-radius:var(--r-md);background:var(--bad-soft);color:var(--ink);max-width:420px}
+.confirmbox p{margin:0 0 var(--s2)}
+@media (max-width:900px){
+ .placetoggle{display:inline-flex;order:2;flex:1 1 100%;justify-content:flex-start;text-align:left;min-width:0}
+ .placetoggle .ptl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+ .placetoggle .ptc{font-weight:600;color:var(--brand);text-decoration:underline}
+ .top.pcollapsed .search,.top.pcollapsed .selects{display:none}
+ .area-ops .placetoggle{display:none}
+ /* inline links in running text get a 44px hit area without changing how the text wraps */
+ main p a:not(.btn),main li a:not(.btn),main dd a:not(.btn),main td a:not(.btn),.sec-note a,.disclaimer a{position:relative}
+ main p a:not(.btn)::after,main li a:not(.btn)::after,main dd a:not(.btn)::after,main td a:not(.btn)::after,.sec-note a::after,.disclaimer a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+ main li{margin-block:2px}
+ /* tables that the script marks as stacked become one card per row */
+ table.stacked{display:block}
+ table.stacked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.stacked tbody,table.stacked tr,table.stacked td{display:block}
+ table.stacked tr{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+ table.stacked td{border:0;padding:4px 0}
+ table.stacked td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:var(--ink-2);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+ table.stacked td:empty{display:none}
+ table.stacked td[colspan]{display:block}
+ .tablewrap.has-stack{overflow-x:visible;border:0;background:transparent}
+ .tablewrap.has-stack table.stacked tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:var(--s2)}
+}
+/* Print: reports and exports print as plain readable pages */
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#000;padding:0;display:block;font-size:11pt}
+ .protobar{display:block;border:1px solid #000;background:#fff;color:#000;font-size:9pt}
+ .protobar,.disclaimer,.banner,.card,.panelbox{break-inside:avoid}
+ .top,.rail,.tabbar,.skip,.offline-banner,#toast,#dlg,.maptools,.legend,.mapbox,.mstatus,.scrollhint,.placetoggle,.btn,.iconbtn,.layers,.seg,.tabs,form.place{display:none!important}
+ .shell{display:block}
+ main,.page,.mapview,.panel{display:block;max-width:none;padding:0;border:0;position:static;max-height:none;overflow:visible}
+ .tablewrap{overflow:visible;border:0}
+ table{font-size:9.5pt}
+ th{background:#eee!important;color:#000}
+ th,td{border-bottom:1px solid #999}
+ tr{break-inside:avoid}
+ .card.official{border:2px solid #000}.card.guide{border:2px dashed #000}.card.comm{border:2px dotted #000}
+ .card .band,.chip,.lvbadge,.banner{background:#fff!important;color:#000!important;border:1px solid #000}
+ .card .band{border-width:0 0 1px}
+ a{color:#000;text-decoration:underline}
+ a[href^="/"]:not(.mk):not(.skip)::after{content:" (" attr(href) ")";font-size:.8em;color:#444;word-break:break-all}
+ pre.xml{max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-all;border:1px solid #000}
+ .disclaimer{display:block;border-top:1px solid #000;color:#000;background:#fff;margin-top:12pt}
+ details>summary{color:#000;min-height:0}
+}

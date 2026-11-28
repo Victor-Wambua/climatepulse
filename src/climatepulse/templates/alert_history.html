@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page"><h1 tabindex="-1">Alert history</h1>{% include "_alerttabs.html" %}
  <p>Alerts ClimatePulse generated for {{ 'all places' if show_all else county.name }}, with delivery totals. No recipient details are shown here. <a href="/alerts/history?county={{ county.id }}{{ '' if show_all else '&all=1' }}">{{ 'Only this county' if show_all else 'Show all places' }}</a></p>
- <div class="tablewrap"><table><caption class="sr">Alerts</caption><thead><tr><th>ID</th><th>Type</th><th>Subject</th><th>Place</th><th>Level</th><th>Delivery totals</th><th>Created</th></tr></thead><tbody>
+ <div class="tablewrap" tabindex="0" role="region" aria-label="Alerts"><table class="stack"><caption class="sr">Alerts</caption><thead><tr><th>ID</th><th>Type</th><th>Subject</th><th>Place</th><th>Level</th><th>Delivery totals</th><th>Created</th></tr></thead><tbody>
   {% for a,counts in rows %}<tr><td>{{ a.id }}</td>
    <td>{% if a.alert_class.value == 'official' %}<span class="chip official">{{ m.ico('i-seal') }} Official</span>{% elif a.alert_class.value == 'guidance_notice' %}<span class="chip guide">Guidance digest · not official</span>{% else %}<span class="chip syn">Test</span>{% endif %}</td>
    <td>{{ a.subject }}</td><td>{{ a.place.name if a.place }}</td><td>{% if a.level %}{{ m.lvbadge(a.level, hollow=a.alert_class.value != 'official') }}{% endif %}</td>

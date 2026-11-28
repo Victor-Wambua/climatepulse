@@ -6,6 +6,6 @@
  {% if new_key %}<div class="banner ok" role="status"><div><strong>Copy this key now. It is shown once.</strong><p class="mono pre" id="newkey">{{ new_key }}</p></div></div>{% endif %}
  <form method="post" action="/ops/keys" class="row">{{ m.csrf_field(csrf) }}<input type="hidden" name="action" value="create"><label for="k-n">Name</label><input id="k-n" name="name" required maxlength="100">
   {% for s in scopes %}<label class="opt"><input type="checkbox" name="scopes" value="{{ s }}"> {{ s }}</label>{% endfor %}<button class="btn sm" type="submit">Create key</button></form>
- <div class="tablewrap" style="margin-top:var(--s3)"><table><caption class="sr">Keys</caption><thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Status</th><th></th></tr></thead><tbody>
+ <div class="tablewrap" style="margin-top:var(--s3)" tabindex="0" role="region" aria-label="Keys"><table><caption class="sr">Keys</caption><thead><tr><th>Name</th><th>Prefix</th><th>Scopes</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
  {% for k in keys %}<tr><td>{{ k.name }}</td><td class="mono">cpk_{{ k.prefix }}_…</td><td>{{ k.scopes|join(', ') }}</td><td>{{ 'revoked' if k.revoked_at else 'active' }}</td><td>{% if not k.revoked_at %}<form class="inline-form" method="post" action="/ops/keys">{{ m.csrf_field(csrf) }}<input type="hidden" name="action" value="revoke"><input type="hidden" name="id" value="{{ k.id }}"><button class="btn sm danger" type="submit">Revoke</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

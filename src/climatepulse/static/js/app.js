@@ -76,6 +76,38 @@
   safe(function () { var mb = $(".mapbox"), sel = mb && mb.querySelector("a.mk.sel"); if (mb && sel && mb.scrollWidth > mb.clientWidth) { var r = sel.getBoundingClientRect(), m = mb.getBoundingClientRect(); mb.scrollLeft += (r.left + r.width / 2) - (m.left + m.width / 2); } });
   // counter
   var ot = $("#o-text"), oc = $("#o-count"); if (ot && oc) { var upd = function () { oc.textContent = ot.value.length; }; ot.addEventListener("input", upd); upd(); }
+  // small screens: the place pickers fold behind one button on pages other than the map, so forms start higher up the screen
+  var pt = $("#placetoggle"), top = $("#top");
+  if (pt && top) {
+    pt.hidden = false;
+    var narrow = window.matchMedia("(max-width: 900px)");
+    var collapse = function (on) { top.classList.toggle("pcollapsed", on); pt.setAttribute("aria-expanded", on ? "false" : "true"); };
+    collapse(document.body.getAttribute("data-nav") !== "map");
+    pt.addEventListener("click", function () { var open = pt.getAttribute("aria-expanded") === "true"; collapse(open); if (open === false) { var q0 = $("#q"); if (q0) q0.focus(); } });
+    if (narrow.addEventListener) narrow.addEventListener("change", function () { collapse(document.body.getAttribute("data-nav") !== "map"); });
+  }
+  // tables: tell people when a table scrolls sideways; wide resident tables become one card per row on phones
+  function tables() {
+    var phone = window.matchMedia("(max-width: 900px)").matches;
+    document.querySelectorAll(".tablewrap").forEach(function (w) {
+      var t = w.querySelector("table"); if (!t) return;
+      if (t.classList.contains("stack") && !t.classList.contains("stacked")) {
+        var heads = Array.prototype.map.call(t.querySelectorAll("thead th"), function (h) { return h.textContent.trim(); });
+        t.querySelectorAll("tbody tr").forEach(function (r) { Array.prototype.forEach.call(r.children, function (c, i) { if (!c.hasAttribute("colspan") && heads[i]) c.setAttribute("data-label", heads[i]); }); });
+        t.classList.add("stacked");
+      }
+      w.classList.toggle("has-stack", phone && t.classList.contains("stacked"));
+      var hint = w.previousElementSibling && w.previousElementSibling.classList.contains("scrollhint") ? w.previousElementSibling : null;
+      var over = w.scrollWidth > w.clientWidth + 2;
+      if (over && !hint) { hint = document.createElement("p"); hint.className = "scrollhint"; hint.textContent = "Scroll this table sideways to see every column."; w.parentNode.insertBefore(hint, w); }
+      if (hint) hint.classList.toggle("on", over);
+    });
+  }
+  tables(); window.addEventListener("resize", function () { clearTimeout(tables.t); tables.t = setTimeout(tables, 150); });
+  // print: open every disclosure so nothing is hidden on paper
+  var opened = [];
+  window.addEventListener("beforeprint", function () { document.querySelectorAll("details:not([open])").forEach(function (d) { d.open = true; opened.push(d); }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
   // offline state
   function setOffline() { var off = !navigator.onLine || document.documentElement.getAttribute("data-offline") === "1"; document.documentElement.setAttribute("data-offline", off ? "1" : "0"); }
   window.addEventListener("offline", setOffline); window.addEventListener("online", function () { document.documentElement.setAttribute("data-offline", "0"); });

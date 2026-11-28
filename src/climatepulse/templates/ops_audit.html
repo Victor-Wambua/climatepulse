@@ -4,6 +4,6 @@
 {% block content %}
 <div class="page"><h1 tabindex="-1">Audit log</h1>{% include "_opstabs.html" %}
  <p><span class="chip {{ 'ok' if chain_ok else 'bad' }}">Hash chain {{ 'intact' if chain_ok else 'BROKEN' }}</span></p>
- <div class="tablewrap"><table class="table-compact"><caption class="sr">Audit entries</caption><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
+ <div class="tablewrap" tabindex="0" role="region" aria-label="Audit entries"><table class="table-compact stack"><caption class="sr">Audit entries</caption><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
  {% for r in rows %}<tr><td>{{ r.at|datetime_eat }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ r.target }}</td><td>{{ r.detail }}</td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

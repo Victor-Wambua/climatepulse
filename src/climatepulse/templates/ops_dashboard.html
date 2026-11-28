@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page"><h1 tabindex="-1">Operator console</h1>{% include "_opstabs.html" %}
  <div class="kpis">{% for l,v in [('Alerts (24 h)',kp.alerts24),('Sent (sandbox)',kp.sent),('Failed / bounced',kp.failed),('Held (quiet hours)',kp.held),('Observations to review',kp.pending_obs),('Rejected CAP messages',kp.rejected_msgs)] %}<div class="panelbox"><span class="kpi">{{ v }}</span><div>{{ l }}</div></div>{% endfor %}</div>
- <h2>Source health</h2><div class="tablewrap"><table><caption class="sr">Source health</caption><thead><tr><th>Source</th><th>State</th><th>Last success</th><th>Max age</th></tr></thead><tbody>
+ <h2>Source health</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Source health"><table><caption class="sr">Source health</caption><thead><tr><th>Source</th><th>State</th><th>Last success</th><th>Max age</th></tr></thead><tbody>
  {% for s,h in srcs %}<tr><td>{{ s.name }}</td><td><span class="chip {{ 'ok' if h.state=='ok' else ('stale' if h.state in ('stale','never','disabled') else 'bad') }}">{{ h.state }}</span></td><td>{{ s.last_success_at|eat if s.last_success_at else 'never' }}</td><td>{{ s.max_age_minutes }} min</td></tr>{% endfor %}</tbody></table></div>
  <h2>Recent ingest log</h2>{% include "_msgs.html" %}</div>
 {% endblock %}

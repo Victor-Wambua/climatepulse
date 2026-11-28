@@ -23,7 +23,7 @@
   </section>
  {% elif sector == 'business' %}
   <section class="sect"><h2>{{ m.ico('i-brief') }} Corridors and counties with active items (7 days)</h2>
-   <div class="tablewrap"><table><caption class="sr">Counties with active warnings or guidance</caption><thead><tr><th>County</th><th>Official</th><th>Guidance (not official)</th></tr></thead><tbody>
+   <div class="tablewrap" tabindex="0" role="region" aria-label="Counties with active warnings or guidance"><table><caption class="sr">Counties with active warnings or guidance</caption><thead><tr><th>County</th><th>Official</th><th>Guidance (not official)</th></tr></thead><tbody>
     {% for r in corridors %}<tr><td><a href="/map?county={{ r.place.id }}">{{ r.place.name }}</a></td><td>{% if r.official_level %}{{ m.lvbadge(r.official_level) }}{% else %}None{% endif %}</td><td>{% if r.guidance_level %}{{ m.lvbadge(r.guidance_level, hollow=True) }}{% else %}None{% endif %}</td></tr>{% else %}<tr><td colspan="3">Nothing active.</td></tr>{% endfor %}</tbody></table></div>
    <h3>Facility checklist</h3><ul><li>Know which counties your routes cross and check each.</li><li>Raise stock and electrical equipment off floors where flooding is possible.</li><li>Confirm staff travel plans after any Level 3 or 4 warning.</li></ul>
   </section>

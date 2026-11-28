@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page"><h1 tabindex="-1">Source configuration</h1>{% include "_opstabs.html" %}
  {% for s,h in rows %}<form class="panelbox" method="post" action="/ops/sources/{{ s.id }}" style="margin-bottom:var(--s3)">{{ m.csrf_field(csrf) }}
-  <h3>{{ s.name }} <span class="chip">{{ s.terms_status.value }}</span> <span class="chip">{{ h.state }}</span></h3><p class="sec-note">{{ s.terms_note }}</p>
+  <h2>{{ s.name }} <span class="chip">{{ s.terms_status.value }}</span> <span class="chip">{{ h.state }}</span></h2><p class="sec-note">{{ s.terms_note }}</p>
   <div class="row"><label class="opt"><input type="checkbox" name="enabled" {{ 'checked' if s.enabled }}> Enabled</label><label class="opt"><input type="checkbox" name="live_fetch_enabled" {{ 'checked' if s.live_fetch_enabled }}> Allow CLI live fetch</label>
    <label for="ma{{ loop.index }}">Max age (min)</label><input id="ma{{ loop.index }}" name="max_age_minutes" type="number" min="1" value="{{ s.max_age_minutes }}"></div>
   {% if s.adapter == 'cap' %}<div class="field"><label for="as{{ loop.index }}">Allowed CAP senders (comma separated)</label><input id="as{{ loop.index }}" name="allowed_senders" value="{{ s.allowed_senders|join(', ') }}"></div>{% endif %}

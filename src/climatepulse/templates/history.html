@@ -21,7 +21,7 @@
    <text x="{{ x+bw/2 }}" y="{{ Hh+16 }}" text-anchor="middle">D{{ res.dekads[i] }}</text>{% endfor %}
   <line class="gr" x1="0" x2="{{ W }}" y1="{{ Hh }}" y2="{{ Hh }}"/></svg>
  <p class="sec-note">Bars: this year. Dashed line: baseline. Shaded: 10th–90th percentile of baseline years.</p>
- <details><summary>Data table</summary><div class="tablewrap"><table><caption class="sr">Dekadal rainfall</caption><thead><tr><th>Dekad</th><th>Observed mm</th><th>Baseline mm</th><th>P10</th><th>P90</th></tr></thead><tbody>
+ <details><summary>Data table</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Dekadal rainfall"><table><caption class="sr">Dekadal rainfall</caption><thead><tr><th>Dekad</th><th>Observed mm</th><th>Baseline mm</th><th>P10</th><th>P90</th></tr></thead><tbody>
   {% for i in range(res.dekads|length) %}<tr><td>{{ res.dekads[i] }}</td><td>{{ res.series[i] if res.series[i] is not none else 'not yet' }}</td><td>{{ res.baseline[i] }}</td><td>{{ res.p10[i] }}</td><td>{{ res.p90[i] }}</td></tr>{% endfor %}</tbody></table></div></details>
  <h2>Reported impacts</h2>
  {% for i in res.impacts %}<div class="panelbox"><p>{{ i.description }}</p><p class="sec-note">Dekad {{ i.dekad }}: {{ i.dekad_rain_mm }} mm ({{ i.dekad_pct }}% of baseline). Source: {{ i.source_credit }} · {{ i.data_class }}</p></div>{% else %}<p class="muted">No reported impacts recorded for this season. That does not mean none occurred.</p>{% endfor %}

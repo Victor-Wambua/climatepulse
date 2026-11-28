@@ -4,5 +4,5 @@
 {% block content %}
 <div class="page"><h1 tabindex="-1">Original CAP message</h1>
  <p><span class="chip official">{{ m.ico('i-seal') }} Official message</span> {{ m.syn_chip(risk.is_synthetic) }} Received {{ risk.message.retrieved_at|eat }} from {{ risk.message.sender }} · checksum <span class="mono">{{ risk.message.checksum[:16] }}…</span></p>
- <pre class="xml">{{ risk.message.raw_xml }}</pre><p><a href="/map?county={{ risk.place_ids[0] if risk.place_ids }}">Back to the map</a></p></div>
+ <pre class="xml" tabindex="0" role="region" aria-label="Raw CAP message (XML)">{{ risk.message.raw_xml }}</pre><p><a href="/map?county={{ risk.place_ids[0] if risk.place_ids }}">Back to the map</a></p></div>
 {% endblock %}
